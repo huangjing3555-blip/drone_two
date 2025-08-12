@@ -1,0 +1,99 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: drone-management-backend
+  
+  # 数据库配置
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/dronedb}
+    username: ${SPRING_DATASOURCE_USERNAME:drone}
+    password: ${SPRING_DATASOURCE_PASSWORD:dronepassword}
+    driver-class-name: org.postgresql.Driver
+  
+  # JPA 配置
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        dialect.spatial.use_spatial_functions: true
+  
+  # Flyway配置
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    baseline-version: 0
+    validate-on-migrate: false
+
+# 应用配置
+application:
+  base-url: ${APPLICATION_BASE_URL:http://localhost:8080}
+  mqtt:
+    broker-url: ${MQTT_BROKER_URL:tcp://localhost:1883}
+  # JWT配置
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY:a2V5azhzOGtzamhrbHNma2xzZGZsaGtsc2Rob2lzZGx1aXUyOTM0OGlzdWZkaGxzdWRmaGxzZGY=}
+      access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:31536000000} # 365天 (1年) - 近似永不过期
+      refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION:31536000000} # 365天 (1年) - 近似永不过期
+      refresh-token-cookie-name: vben_refresh_token
+  # CORS配置 - 按照你的配置
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5666,http://localhost:5667,http://localhost:3000}
+    allowed-methods: ${CORS_ALLOWED_METHODS:GET,POST,PUT,DELETE,OPTIONS,PATCH}
+    allowed-headers: ${CORS_ALLOWED_HEADERS:Authorization,Content-Type,X-Requested-With,Accept,Origin,Access-Control-Request-Method,Access-Control-Request-Headers}
+    max-age: ${CORS_MAX_AGE:3600}
+    allow-credentials: ${CORS_ALLOW_CREDENTIALS:true}
+
+# InfluxDB 配置
+influxdb:
+  url: ${INFLUXDB_URL:http://localhost:8086}
+  token: ${INFLUXDB_TOKEN:my-super-secret-token}
+  org: ${INFLUXDB_ORG:drone_org}
+  bucket: ${INFLUXDB_BUCKET:drone_data}
+
+# MQTT 配置
+mqtt:
+  broker:
+    url: ${MQTT_BROKER_URL:tcp://localhost:1883}
+  client:
+    id: drone-backend
+  username: ${MQTT_USERNAME:}
+  password: ${MQTT_PASSWORD:}
+  topics:
+    telemetry: drones/+/telemetry
+    commands: drones/+/commands
+    responses: drones/+/responses
+  connection:
+    keepalive: 60
+    timeout: 30
+    auto-reconnect: true
+    clean-session: true
+    max-inflight: 100
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env
+  endpoint:
+    health:
+      show-details: always
+  health:
+    db:
+      enabled: true
+
+# 日志配置
+logging:
+  level:
+    com.huang: ${LOGGING_LEVEL_COM_HUANG:INFO}
+    com.huang.backend.drone.service.DroneInfluxDBService: ERROR
+    org.eclipse.paho: ${LOGGING_LEVEL_PAHO:INFO}
+    org.springframework.web: INFO 

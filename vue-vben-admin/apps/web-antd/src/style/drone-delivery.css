@@ -1,0 +1,364 @@
+/* 无人机配送订单管理模块 - 独立样式文件 */
+
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 订单管理组件样式 */
+.drone-delivery-orders {
+  padding: 20px;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+}
+
+.drone-filter-section {
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.drone-filter-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.drone-export-btn {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  border: none;
+  color: white;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.drone-export-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff5252 0%, #e74c3c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}
+
+.drone-export-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.drone-export-btn:disabled {
+  background: #c0c4cc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.drone-table-container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.drone-table-header {
+  padding: 20px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.drone-table-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 8px;
+}
+
+.drone-table-subtitle {
+  font-size: 14px;
+  color: #909399;
+}
+
+.drone-thumbnail {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.drone-thumbnail:hover {
+  border-color: #409eff;
+}
+
+.drone-view-details-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.drone-view-details-btn:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.drone-view-details-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.drone-pagination-container {
+  background: #fafafa;
+  border-top: 1px solid #ebeef5;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drone-pagination-info {
+  color: #606266;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 图片查看模态框样式 */
+.drone-modal-image {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.drone-image-viewer {
+  position: relative;
+  text-align: center;
+}
+
+.drone-image-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.drone-image-nav:hover {
+  background: rgba(0, 0, 0, 0.7);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.drone-image-nav.drone-prev {
+  left: 20px;
+}
+
+.drone-image-nav.drone-next {
+  right: 20px;
+}
+
+.drone-image-counter {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* 订单详情模态框样式 */
+.drone-order-details {
+  padding: 0;
+}
+
+.drone-detail-section {
+  margin-bottom: 24px;
+}
+
+.drone-detail-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #ebeef5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drone-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.drone-detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.drone-detail-label {
+  font-size: 12px;
+  color: #909399;
+  margin-bottom: 4px;
+}
+
+.drone-detail-value {
+  font-size: 14px;
+  color: #303133;
+  font-weight: 500;
+}
+
+.drone-battery-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.drone-battery-icon {
+  width: 16px;
+  height: 8px;
+  border: 1px solid #dcdfe6;
+  border-radius: 2px;
+  position: relative;
+}
+
+.drone-battery-icon::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  background: #dcdfe6;
+  border-radius: 0 1px 1px 0;
+}
+
+.drone-battery-level {
+  height: 100%;
+  border-radius: 1px;
+}
+
+.drone-battery-high {
+  background: #67c23a;
+}
+
+/* 详情区域颜色区分 */
+.drone-customer-section {
+  border-left: 4px solid #409eff;
+  padding-left: 16px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(64, 158, 255, 0.05) 0%, rgba(64, 158, 255, 0.02) 100%);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.drone-customer-title {
+  color: #409eff;
+  border-bottom-color: #409eff;
+}
+
+.drone-customer-title .el-icon {
+  color: #409eff;
+}
+
+.drone-pilot-section {
+  border-left: 4px solid #67c23a;
+  padding-left: 16px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(103, 194, 58, 0.05) 0%, rgba(103, 194, 58, 0.02) 100%);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.drone-pilot-title {
+  color: #67c23a;
+  border-bottom-color: #67c23a;
+}
+
+.drone-pilot-title .el-icon {
+  color: #67c23a;
+}
+
+.drone-drone-section {
+  border-left: 4px solid #e6a23c;
+  padding-left: 16px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(230, 162, 60, 0.05) 0%, rgba(230, 162, 60, 0.02) 100%);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.drone-drone-title {
+  color: #e6a23c;
+  border-bottom-color: #e6a23c;
+}
+
+.drone-drone-title .el-icon {
+  color: #e6a23c;
+}
+
+.drone-order-section {
+  border-left: 4px solid #f56c6c;
+  padding-left: 16px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(245, 108, 108, 0.05) 0%, rgba(245, 108, 108, 0.02) 100%);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.drone-order-title {
+  color: #f56c6c;
+  border-bottom-color: #f56c6c;
+}
+
+.drone-order-title .el-icon {
+  color: #f56c6c;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .drone-delivery-orders {
+    padding: 10px;
+  }
+  
+  .drone-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .drone-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .drone-pagination-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+} 

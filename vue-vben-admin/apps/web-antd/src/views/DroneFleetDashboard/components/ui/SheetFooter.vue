@@ -1,0 +1,9 @@
+<template>
+  <div class="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2">
+    <slot />
+  </div>
+</template>
+
+<script setup lang="ts">
+// SheetFooter组件 - 侧边栏底部
+</script> 
