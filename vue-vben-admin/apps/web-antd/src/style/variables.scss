@@ -1,38 +1,161 @@
-// 主题颜色变量
-$primary-color: #1890ff;
-$success-color: #52c41a;
-$warning-color: #faad14;
-$error-color: #f5222d;
+// ========================================
+// 无人机管理系统 - SCSS 变量文件
+// ========================================
 
-// 文字颜色
-$text-color: rgba(0, 0, 0, 0.85);
+// ========================================
+// 1. 主题颜色系统
+// ========================================
+
+// 主色调 - 基于项目中的蓝色主题
+$primary-color: #1890ff;
+$primary-color-light: #40a9ff;
+$primary-color-dark: #096dd9;
+$primary-color-hover: #40a9ff;
+$primary-color-active: #096dd9;
+
+// 功能色彩
+$success-color: #52c41a;
+$success-color-light: #73d13d;
+$success-color-dark: #389e0d;
+$warning-color: #faad14;
+$warning-color-light: #ffc53d;
+$warning-color-dark: #d48806;
+$error-color: #f5222d;
+$error-color-light: #ff4d4f;
+$error-color-dark: #cf1322;
+$info-color: #1890ff;
+$info-color-light: #40a9ff;
+$info-color-dark: #096dd9;
+
+// ========================================
+// 2. 无人机状态颜色
+// ========================================
+
+// 无人机状态专用颜色
+$drone-status-flying: #1890ff;        // 飞行中 - 蓝色
+$drone-status-idle: #52c41a;          // 地面待命 - 绿色
+$drone-status-low-battery: #faad14;   // 低电量警告 - 黄色
+$drone-status-error: #f5222d;         // 轨迹异常警告 - 红色
+$drone-status-offline: #d9d9d9;       // 离线 - 灰色
+$drone-status-violation: #ff4d4f;     // 禁飞区违规 - 红色
+
+// 电池状态颜色
+$battery-high: #52c41a;               // 高电量 - 绿色
+$battery-medium: #faad14;             // 中等电量 - 黄色
+$battery-low: #f5222d;                // 低电量 - 红色
+$battery-critical: #cf1322;           // 危险电量 - 深红色
+
+// ========================================
+// 3. 文字颜色系统
+// ========================================
+
+// 主要文字颜色
+$text-color-primary: rgba(0, 0, 0, 0.85);
 $text-color-secondary: rgba(0, 0, 0, 0.45);
 $text-color-disabled: rgba(0, 0, 0, 0.25);
+$text-color-placeholder: rgba(0, 0, 0, 0.25);
 
-// 背景颜色
+// 深色模式文字颜色
+$text-color-primary-dark: rgba(255, 255, 255, 0.85);
+$text-color-secondary-dark: rgba(255, 255, 255, 0.45);
+$text-color-disabled-dark: rgba(255, 255, 255, 0.25);
+
+// ========================================
+// 4. 背景颜色系统
+// ========================================
+
+// 主要背景颜色
 $bg-color: #ffffff;
 $bg-color-light: #fafafa;
 $bg-color-dark: #f0f0f0;
+$bg-color-page: #f5f5f5;
 
-// 边框颜色
+// 卡片背景
+$card-bg: #ffffff;
+$card-bg-hover: #fafafa;
+$card-bg-active: #f0f0f0;
+
+// 深色模式背景
+$bg-color-dark-mode: #141414;
+$bg-color-light-dark-mode: #1f1f1f;
+$bg-color-page-dark-mode: #000000;
+
+// ========================================
+// 5. 边框颜色系统
+// ========================================
+
+// 主要边框颜色
 $border-color: #d9d9d9;
 $border-color-light: #f0f0f0;
+$border-color-dark: #bfbfbf;
+$border-color-base: #d9d9d9;
 
-// 阴影
+// 分割线颜色
+$divider-color: #f0f0f0;
+$divider-color-dark: #303030;
+
+// ========================================
+// 6. 阴影系统
+// ========================================
+
+// 基础阴影
 $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 $box-shadow-light: 0 1px 4px rgba(0, 0, 0, 0.1);
+$box-shadow-dark: 0 4px 12px rgba(0, 0, 0, 0.2);
 
-// 圆角
+// 卡片阴影
+$card-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+$card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+// 按钮阴影
+$button-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+$button-shadow-hover: 0 4px 12px rgba(24, 144, 255, 0.4);
+
+// ========================================
+// 7. 圆角系统
+// ========================================
+
+// 基础圆角
 $border-radius: 6px;
 $border-radius-sm: 4px;
 $border-radius-lg: 8px;
+$border-radius-xl: 12px;
+$border-radius-circle: 50%;
 
-// 间距
+// 组件圆角
+$button-border-radius: 6px;
+$card-border-radius: 8px;
+$input-border-radius: 6px;
+$modal-border-radius: 8px;
+
+// ========================================
+// 8. 间距系统
+// ========================================
+
+// 基础间距
 $spacing-xs: 4px;
 $spacing-sm: 8px;
 $spacing-md: 16px;
 $spacing-lg: 24px;
 $spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// 组件间距
+$padding-xs: 4px;
+$padding-sm: 8px;
+$padding-md: 16px;
+$padding-lg: 24px;
+$padding-xl: 32px;
+
+$margin-xs: 4px;
+$margin-sm: 8px;
+$margin-md: 16px;
+$margin-lg: 24px;
+$margin-xl: 32px;
+
+// ========================================
+// 9. 字体系统
+// ========================================
 
 // 字体大小
 $font-size-xs: 12px;
@@ -40,5 +163,246 @@ $font-size-sm: 14px;
 $font-size-md: 16px;
 $font-size-lg: 18px;
 $font-size-xl: 20px;
+$font-size-xxl: 24px;
+$font-size-xxxl: 32px;
+
+// 字体权重
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// 行高
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// ========================================
+// 10. 无人机专用变量
+// ========================================
+
+// 无人机卡片尺寸
+$drone-card-width: 320px;
+$drone-card-height: 200px;
+$drone-thumbnail-size: 80px;
+$drone-thumbnail-size-small: 60px;
+
+// 无人机状态指示器
+$drone-status-indicator-size: 12px;
+$drone-battery-icon-width: 24px;
+$drone-battery-icon-height: 12px;
+
+// 无人机地图相关
+$drone-map-marker-size: 20px;
+$drone-map-cluster-size: 40px;
+
+// ========================================
+// 11. 响应式断点
+// ========================================
+
+// 断点变量
+$breakpoint-xs: 480px;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1600px;
+
+// 媒体查询混入
+@mixin mobile {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{$breakpoint-sm}) and (max-width: #{$breakpoint-lg - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$breakpoint-lg}) {
+    @content;
+  }
+}
+
+// ========================================
+// 12. 动画和过渡
+// ========================================
+
+// 过渡时间
+$transition-fast: 0.15s;
+$transition-normal: 0.3s;
+$transition-slow: 0.5s;
+
+// 过渡函数
+$transition-ease: ease;
+$transition-ease-in: ease-in;
+$transition-ease-out: ease-out;
+$transition-ease-in-out: ease-in-out;
+
+// 动画持续时间
+$animation-duration-fast: 0.15s;
+$animation-duration-normal: 0.3s;
+$animation-duration-slow: 0.5s;
+
+// ========================================
+// 13. Z-index 层级
+// ========================================
+
+// 基础层级
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
+$z-index-toast: 1080;
+
+// 无人机相关层级
+$z-index-drone-marker: 100;
+$z-index-drone-popup: 200;
+$z-index-drone-modal: 1000;
+
+// ========================================
+// 14. 工具函数
+// ========================================
+
+// 颜色透明度函数
+@function rgba-color($color, $alpha) {
+  @return rgba($color, $alpha);
+}
+
+// 阴影函数
+@function box-shadow($x: 0, $y: 2px, $blur: 8px, $color: rgba(0, 0, 0, 0.15)) {
+  @return #{$x} #{$y} #{$blur} #{$color};
+}
+
+// 渐变函数
+@function gradient($direction: to right, $start-color, $end-color) {
+  @return linear-gradient($direction, $start-color, $end-color);
+}
+
+// ========================================
+// 15. 混入 (Mixins)
+// ========================================
+
+// 清除浮动
+@mixin clearfix {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+// 文本省略
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行文本省略
+@mixin text-ellipsis-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// 居中定位
+@mixin center-absolute {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// 弹性布局居中
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 卡片样式
+@mixin card-style {
+  background: $card-bg;
+  border-radius: $card-border-radius;
+  box-shadow: $card-shadow;
+  transition: box-shadow $transition-normal $transition-ease;
+  
+  &:hover {
+    box-shadow: $card-shadow-hover;
+  }
+}
+
+// 按钮样式
+@mixin button-style($bg-color: $primary-color, $text-color: white) {
+  background: $bg-color;
+  color: $text-color;
+  border: none;
+  border-radius: $button-border-radius;
+  padding: $padding-sm $padding-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-normal $transition-ease;
+  
+  &:hover {
+    background: darken($bg-color, 10%);
+    transform: translateY(-1px);
+    box-shadow: $button-shadow-hover;
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ========================================
+// 16. 深色模式变量
+// ========================================
+
+// 深色模式颜色映射
+$dark-mode-colors: (
+  'background': $bg-color-dark-mode,
+  'surface': $bg-color-light-dark-mode,
+  'primary': $primary-color-light,
+  'text': $text-color-primary-dark,
+  'text-secondary': $text-color-secondary-dark,
+  'border': $border-color-dark,
+  'divider': $divider-color-dark
+);
+
+// 深色模式混入
+@mixin dark-mode {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}
+
+// ========================================
+// 17. 导出变量 (用于 JavaScript)
+// ========================================
+
+// 这些变量可以在 JavaScript 中使用
+:export {
+  primaryColor: $primary-color;
+  successColor: $success-color;
+  warningColor: $warning-color;
+  errorColor: $error-color;
+  droneStatusFlying: $drone-status-flying;
+  droneStatusIdle: $drone-status-idle;
+  droneStatusLowBattery: $drone-status-low-battery;
+  droneStatusError: $drone-status-error;
+  droneStatusOffline: $drone-status-offline;
+  droneStatusViolation: $drone-status-violation;
+}
 
 

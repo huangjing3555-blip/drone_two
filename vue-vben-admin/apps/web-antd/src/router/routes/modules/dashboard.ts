@@ -80,6 +80,17 @@ const routes: RouteRecordRaw[] = [
           authority: ['super'], // 只有super角色可以访问
         },
       },
+      {
+        name: 'AdminChat',
+        path: '/admin-chat',
+        component: () => import('#/views/dashboard/admin-chat/index.vue'),
+        meta: {
+          icon: 'lucide:message-circle',
+          title: '管理员聊天',
+          order: 7,
+          authority: ['super'], // 只有super角色可以访问
+        },
+      },
     ],
   },
 ];

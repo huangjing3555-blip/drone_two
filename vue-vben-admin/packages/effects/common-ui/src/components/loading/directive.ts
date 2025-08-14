@@ -108,15 +108,6 @@ export function registerLoadingDirective(
   app: App,
   params?: loadingDirectiveParams,
 ) {
-  // 检查指令是否已经注册
-  const loadingDirectiveName = isString(params?.loading) ? params.loading : 'loading';
-  const spinningDirectiveName = isString(params?.spinning) ? params.spinning : 'spinning';
-  
-  if (app._context.directives[loadingDirectiveName] || app._context.directives[spinningDirectiveName]) {
-    console.warn('Loading directive already registered, skipping...');
-    return;
-  }
-
   // 注入一个样式供指令使用，确保容器是相对定位
   const style = document.createElement('style');
   style.id = CLASS_NAME_RELATIVE;
@@ -126,11 +117,16 @@ export function registerLoadingDirective(
     }
   `;
   document.head.append(style);
-  
   if (params?.loading !== false) {
-    app.directive(loadingDirectiveName, loadingDirective);
+    app.directive(
+      isString(params?.loading) ? params.loading : 'loading',
+      loadingDirective,
+    );
   }
   if (params?.spinning !== false) {
-    app.directive(spinningDirectiveName, spinningDirective);
+    app.directive(
+      isString(params?.spinning) ? params.spinning : 'spinning',
+      spinningDirective,
+    );
   }
 }

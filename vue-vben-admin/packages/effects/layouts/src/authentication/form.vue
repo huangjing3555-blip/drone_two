@@ -1,23 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { usePreferences } from '@vben/preferences';
-
 defineOptions({
   name: 'AuthenticationFormView',
 });
-
-const { authPanelRight } = usePreferences();
-
-const isRightPanel = computed(() => authPanelRight.value);
 </script>
 
 <template>
   <div
-    class="dark:bg-background-deep bg-background relative px-6 py-10 lg:flex-initial lg:px-8"
-    :class="{
-      'flex-col-center': !isRightPanel,
-      'flex flex-col justify-center': isRightPanel
-    }"
+    class="flex-col-center dark:bg-background-deep bg-background relative px-6 py-10 lg:flex-initial lg:px-8"
   >
     <slot></slot>
     <!-- Router View with Transition and KeepAlive -->

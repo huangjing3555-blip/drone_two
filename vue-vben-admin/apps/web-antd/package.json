@@ -45,7 +45,7 @@
     "@vben/styles": "workspace:*",
     "@vben/types": "workspace:*",
     "@vben/utils": "workspace:*",
-    "@vueuse/core": "catalog:",
+    "@vben-core/shadcn-ui": "workspace:*",
     "ant-design-vue": "catalog:",
     "axios": "^1.9.0",
     "clsx": "^2.0.0",

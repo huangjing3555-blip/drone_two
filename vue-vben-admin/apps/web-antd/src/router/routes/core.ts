@@ -35,7 +35,7 @@ const coreRoutes: RouteRecordRaw[] = [
     },
     name: 'Root',
     path: '/',
-    redirect: preferences.app.defaultHomePath,
+    // redirect: LOGIN_PATH,
     children: [],
   },
   {
@@ -46,7 +46,7 @@ const coreRoutes: RouteRecordRaw[] = [
     },
     name: 'Authentication',
     path: '/auth',
-    redirect: LOGIN_PATH,
+    redirect: '/auth/login',
     children: [
       {
         name: 'Login',

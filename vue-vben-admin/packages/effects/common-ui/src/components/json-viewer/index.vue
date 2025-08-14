@@ -94,5 +94,5 @@ const bindProps = computed<Recordable<any>>(() => {
   </VueJsonViewer>
 </template>
 <style lang="scss">
-@import './style.scss';
+@use './style.scss';
 </style>

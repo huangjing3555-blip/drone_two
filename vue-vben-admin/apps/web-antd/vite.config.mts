@@ -35,8 +35,9 @@ export default defineConfig(({ command, mode }: { command: string; mode: string 
     ],
     resolve: {
       alias: {
-        '#': fileURLToPath(new URL('./src', import.meta.url)),
         '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '#': fileURLToPath(new URL('./src', import.meta.url)),
+        '~': fileURLToPath(new URL('./', import.meta.url)),
       }
     },
     server: {
@@ -47,26 +48,53 @@ export default defineConfig(({ command, mode }: { command: string; mode: string 
           target: apiTarget,
           changeOrigin: true,
           ws: true,
+          secure: false,
+          rewrite: (path) => path.replace(/^\/api/, '/api')
         },
         '/ws': {
           target: apiTarget,
           changeOrigin: true,
           ws: true,
+          secure: false,
+          rewrite: (path) => path.replace(/^\/ws/, '/ws')
         },
+        '/mqtt': {
+          target: apiTarget,
+          changeOrigin: true,
+          ws: true,
+          secure: false
+        }
       },
     },
     build: {
       target: 'es2015',
       outDir: 'dist',
       sourcemap: mode === 'development',
+      chunkSizeWarningLimit: 1000,
       rollupOptions: {
         output: {
           manualChunks: {
-            vue: ['vue', 'vue-router'],
+            vue: ['vue', 'vue-router', 'pinia'],
             antd: ['ant-design-vue'],
             element: ['element-plus'],
             echarts: ['echarts', 'vue-echarts'],
-            utils: ['@vueuse/core', 'dayjs', 'axios']
+            maps: ['ol', 'ol/Map', 'ol/View', 'ol/layer/Tile', 'ol/layer/Vector', 'ol/source/Vector', 'ol/source/OSM', 'ol/Feature', 'ol/geom/Point', 'ol/style'],
+            websocket: ['sockjs-client', 'webstomp-client'],
+            utils: ['@vueuse/core', 'dayjs', 'axios', 'lucide-vue-next']
+          },
+          assetFileNames: (assetInfo) => {
+            if (!assetInfo.name) {
+              return 'assets/[name]-[hash].[ext]';
+            }
+            const info = assetInfo.name.split('.');
+            const ext = info[info.length - 1];
+            if (/\.(css)$/.test(assetInfo.name)) {
+              return `assets/css/[name]-[hash].${ext}`;
+            }
+            if (/\.(png|jpe?g|svg|gif|tiff|bmp|ico)$/i.test(assetInfo.name)) {
+              return `assets/images/[name]-[hash].${ext}`;
+            }
+            return `assets/[name]-[hash].${ext}`;
           }
         }
       }
@@ -80,15 +108,38 @@ export default defineConfig(({ command, mode }: { command: string; mode: string 
         'element-plus',
         '@vueuse/core',
         'echarts',
-        'vue-echarts'
-      ]
+        'vue-echarts',
+        'ol',
+        'ol/Map',
+        'ol/View',
+        'ol/layer/Tile',
+        'ol/layer/Vector',
+        'ol/source/Vector',
+        'ol/source/OSM',
+        'ol/Feature',
+        'ol/geom/Point',
+        'ol/style',
+        'sockjs-client',
+        'webstomp-client',
+        'lucide-vue-next'
+      ],
+      exclude: ['vue-demi']
     },
     css: {
-      preprocessorOptions: {
-        scss: {
-          additionalData: `@import "@/style/variables.scss";`
-        }
-      }
+  preprocessorOptions: {
+    scss: {
+      additionalData(content: string, filepath: string) {
+        // 如果是 .vue 单文件组件，直接返回原内容
+        if (filepath.endsWith('.vue')) return content;
+        // 普通 .scss 文件才自动 import
+        return `@import "@/style/variables.scss";${content}`;
+      },
+    },
+  },
+},
+    define: {
+      __VUE_OPTIONS_API__: true,
+      __VUE_PROD_DEVTOOLS__: false
     }
   };
 });

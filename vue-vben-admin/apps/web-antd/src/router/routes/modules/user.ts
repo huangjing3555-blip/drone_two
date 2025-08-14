@@ -8,7 +8,7 @@ const routes: RouteRecordRaw[] = [
       icon: 'lucide:user',
       order: -3,
       title: '用户中心',
-      authority: ['user', 'admin'], // 允许 user 和 admin 角色访问
+      authority: ['user'], // 只允许 user 角色访问
     },
     name: 'UserDashboard',
     path: '/user',
@@ -21,7 +21,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:home',
           title: '用户主页',
-          authority: ['user', 'admin'], // 允许 user 和 admin 角色访问
+          authority: ['user'], // 只允许 user 角色访问
         },
       },
       {
@@ -31,7 +31,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:headphones',
           title: '在线客服',
-          authority: ['user', 'admin'], // 允许 user 和 admin 角色访问
+          authority: ['user'], // 只允许 user 角色访问
         },
       },
     ],

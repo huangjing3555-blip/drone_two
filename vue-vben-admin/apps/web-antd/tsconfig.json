@@ -2,6 +2,8 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "@vben/tsconfig/web-app.json",
   "compilerOptions": {
+    "module": "ESNext",          // 新增：强制覆盖成 ESM
+    "moduleResolution": "bundler", // 建议一起加上
     "baseUrl": ".",
     "paths": {
       "#/*": ["./src/*"],

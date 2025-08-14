@@ -9,6 +9,9 @@ import '@vben/styles/antd';
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 
+// 引入统一菜单样式
+import './style/unified-menu.css';
+
 
 import { useTitle } from '@vueuse/core';
 

@@ -9,7 +9,7 @@ interface BuiltinThemePreset {
 
 const BUILT_IN_THEME_PRESETS: BuiltinThemePreset[] = [
   {
-    color: 'hsl(199 89% 48%)',
+    color: 'hsl(212 100% 45%)',
     type: 'default',
   },
   {
@@ -49,7 +49,7 @@ const BUILT_IN_THEME_PRESETS: BuiltinThemePreset[] = [
     type: 'deep-blue',
   },
   {
-    color: 'hsl(199 89% 48%)',
+    color: 'hsl(18 89% 40%)',
     type: 'orange',
   },
   {

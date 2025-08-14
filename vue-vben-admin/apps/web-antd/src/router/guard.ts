@@ -50,19 +50,32 @@ function setupAccessGuard(router: Router) {
     const userStore = useUserStore();
     const authStore = useAuthStore();
 
+    // 如果正在访问登录页面，直接允许访问
+    if (to.path === LOGIN_PATH) {
+      return true;
+    }
+
+    // 如果访问的是根路径且没有token，直接重定向到登录页面
+    if (to.path === '/' && !accessStore.accessToken) {
+      return {
+        path: LOGIN_PATH,
+        replace: true,
+      };
+    }
+
     // 基本路由，这些路由不需要进入权限拦截
     if (coreRouteNames.includes(to.name as string)) {
+      // 如果用户已登录且访问登录页面，则重定向到相应的首页
       if (to.path === LOGIN_PATH && accessStore.accessToken) {
-        return decodeURIComponent(
-          (to.query?.redirect as string) ||
-            ((userStore.userInfo?.roles?.includes('super') ?? false) 
-              ? '/drone-fleet-dashboard' 
-              : (userStore.userInfo?.roles?.includes('admin') ?? false)
-              ? '/pilot/task-management'
-              : (userStore.userInfo?.roles?.includes('user') ?? false)
-              ? '/user/homepage'
-              : (userStore.userInfo?.homePath || preferences.app.defaultHomePath)),
-        );
+        const redirectPath = (to.query?.redirect as string) ||
+          ((userStore.userInfo?.roles?.includes('super') ?? false) 
+            ? '/drone-fleet-dashboard' 
+            : (userStore.userInfo?.roles?.includes('admin') ?? false)
+            ? '/pilot/task-management'
+            : (userStore.userInfo?.roles?.includes('user') ?? false)
+            ? '/user/homepage'
+            : (userStore.userInfo?.homePath || preferences.app.defaultHomePath));
+        return decodeURIComponent(redirectPath);
       }
       return true;
     }
@@ -74,20 +87,18 @@ function setupAccessGuard(router: Router) {
         return true;
       }
 
+
       // 没有访问权限，跳转登录页面
-      if (to.fullPath !== LOGIN_PATH) {
-        return {
-          path: LOGIN_PATH,
-          // 如不需要，直接删除 query
-          query:
-            to.fullPath === preferences.app.defaultHomePath
-              ? {}
-              : { redirect: encodeURIComponent(to.fullPath) },
-          // 携带当前跳转的页面，登录后重新跳转该页面
-          replace: true,
-        };
-      }
-      return true;
+      return {
+        path: LOGIN_PATH,
+        // 如不需要，直接删除 query
+        query:
+          to.fullPath === preferences.app.defaultHomePath
+            ? {}
+            : { redirect: encodeURIComponent(to.fullPath) },
+        // 携带当前跳转的页面，登录后重新跳转该页面
+        replace: true,
+      };
     }
 
     // 是否已经生成过动态路由
@@ -95,38 +106,59 @@ function setupAccessGuard(router: Router) {
       return true;
     }
 
-    // 生成路由表
-    // 当前登录用户拥有的角色标识列表
-    const userInfo = userStore.userInfo || (await authStore.fetchUserInfo());
-    const userRoles = userInfo.roles ?? [];
+    try {
+      // 生成路由表
+      // 当前登录用户拥有的角色标识列表
+      const userInfo = userStore.userInfo || (await authStore.fetchUserInfo());
+      
+      // 如果没有用户信息，重定向到登录页面
+      if (!userInfo) {
+        accessStore.setAccessToken(null);
+        return {
+          path: LOGIN_PATH,
+          replace: true,
+        };
+      }
+      
+      const userRoles = userInfo.roles ?? [];
 
-    // 生成菜单和路由
-    const { accessibleMenus, accessibleRoutes } = await generateAccess({
-      roles: userRoles,
-      router,
-      // 则会在菜单中显示，但是访问会被重定向到403
-      routes: accessRoutes,
-    });
+      // 生成菜单和路由
+      const { accessibleMenus, accessibleRoutes } = await generateAccess({
+        roles: userRoles,
+        router,
+        // 则会在菜单中显示，但是访问会被重定向到403
+        routes: accessRoutes,
+      });
 
-    // 保存菜单信息和路由信息
-    accessStore.setAccessMenus(accessibleMenus);
-    accessStore.setAccessRoutes(accessibleRoutes);
-    accessStore.setIsAccessChecked(true);
-    const redirectPath = (from.query.redirect ??
-      (to.path === preferences.app.defaultHomePath
-        ? ((userInfo.roles?.includes('super') ?? false) 
-              ? '/drone-fleet-dashboard' 
-              : (userInfo.roles?.includes('admin') ?? false)
-              ? '/pilot/task-management'
-              : (userInfo.roles?.includes('user') ?? false)
-              ? '/user/homepage'
-              : (userInfo.homePath || preferences.app.defaultHomePath))
-        : to.fullPath)) as string;
+      // 保存菜单信息和路由信息
+      accessStore.setAccessMenus(accessibleMenus);
+      accessStore.setAccessRoutes(accessibleRoutes);
+      accessStore.setIsAccessChecked(true);
+      
+      const redirectPath = (from.query.redirect ??
+        (to.path === preferences.app.defaultHomePath
+          ? ((userInfo.roles?.includes('super') ?? false) 
+                ? '/drone-fleet-dashboard' 
+                : (userInfo.roles?.includes('admin') ?? false)
+                ? '/pilot/task-management'
+                : (userInfo.roles?.includes('user') ?? false)
+                ? '/user/homepage'
+                : (userInfo.homePath || preferences.app.defaultHomePath))
+          : to.fullPath)) as string;
 
-    return {
-      path: decodeURIComponent(redirectPath),
-      replace: true,
-    };
+      return {
+        path: decodeURIComponent(redirectPath),
+        replace: true,
+      };
+    } catch (error) {
+      console.error('生成动态路由时出错:', error);
+      // 如果生成路由失败，清除token并重定向到登录页面
+      accessStore.setAccessToken(null);
+      return {
+        path: LOGIN_PATH,
+        replace: true,
+      };
+    }
   });
 }
 

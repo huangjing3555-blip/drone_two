@@ -1,0 +1,378 @@
+/* 统一菜单样式 - 确保所有角色使用相同的菜单样式 */
+
+/* 统一菜单项样式 */
+.vben-menu {
+  --menu-item-active-color: hsl(var(--primary));
+  --menu-item-active-background-color: hsl(var(--primary) / 15%);
+  --menu-item-hover-color: hsl(var(--primary));
+  --menu-item-hover-background-color: hsl(var(--accent));
+  --menu-item-color: hsl(var(--foreground));
+  --menu-item-background-color: transparent;
+}
+
+/* 深色主题下的菜单样式 */
+.vben-menu.is-dark {
+  --menu-item-active-color: hsl(var(--accent-foreground));
+  --menu-item-active-background-color: hsl(var(--accent));
+  --menu-item-hover-color: hsl(var(--accent-foreground));
+  --menu-item-hover-background-color: hsl(var(--accent));
+  --menu-item-color: hsl(var(--foreground) / 80%);
+  --menu-item-background-color: transparent;
+}
+
+/* 浅色主题下的菜单样式 */
+.vben-menu.is-light {
+  --menu-item-active-color: hsl(var(--primary));
+  --menu-item-active-background-color: hsl(var(--primary) / 15%);
+  --menu-item-hover-color: hsl(var(--primary));
+  --menu-item-hover-background-color: hsl(var(--accent));
+  --menu-item-color: hsl(var(--foreground));
+  --menu-item-background-color: transparent;
+}
+
+/* 统一菜单项激活状态 */
+.vben-menu-item.is-active {
+  color: var(--menu-item-active-color) !important;
+  background: var(--menu-item-active-background-color) !important;
+  font-weight: 500;
+}
+
+/* 统一菜单项悬停状态 */
+.vben-menu-item:not(.is-active):hover {
+  color: var(--menu-item-hover-color) !important;
+  background: var(--menu-item-hover-background-color) !important;
+}
+
+/* 统一子菜单样式 */
+.vben-sub-menu-content {
+  color: var(--menu-item-color);
+}
+
+.vben-sub-menu-content:hover {
+  color: var(--menu-item-hover-color);
+  background: var(--menu-item-hover-background-color);
+}
+
+.vben-sub-menu.is-active .vben-sub-menu-content {
+  color: var(--menu-item-active-color);
+  background: var(--menu-item-active-background-color);
+}
+
+/* 统一混合菜单样式 */
+.vben-normal-menu__item {
+  color: hsl(var(--foreground) / 90%);
+}
+
+.vben-normal-menu__item.is-active {
+  color: hsl(var(--primary-foreground)) !important;
+  background: hsl(var(--primary)) !important;
+}
+
+.vben-normal-menu__item:not(.is-active):hover {
+  color: hsl(var(--primary)) !important;
+  background: hsl(var(--accent)) !important;
+}
+
+/* 深色主题下的混合菜单 */
+.vben-normal-menu.is-dark .vben-normal-menu__item.is-active {
+  color: hsl(var(--accent-foreground)) !important;
+  background: hsl(var(--accent)) !important;
+}
+
+.vben-normal-menu.is-dark .vben-normal-menu__item:not(.is-active):hover {
+  color: hsl(var(--accent-foreground)) !important;
+  background: hsl(var(--accent)) !important;
+}
+
+/* 统一菜单图标样式 */
+.vben-menu__icon {
+  color: inherit;
+  transition: transform 0.25s ease;
+}
+
+.vben-menu-item:hover .vben-menu__icon {
+  transform: scale(1.1);
+}
+
+/* 统一菜单文字样式 */
+.vben-menu__name {
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* 确保所有角色的菜单使用相同的圆角 */
+.vben-menu.is-rounded .vben-menu-item,
+.vben-menu.is-rounded .vben-sub-menu-content,
+.vben-normal-menu.is-rounded .vben-normal-menu__item {
+  border-radius: 8px;
+}
+
+/* 统一菜单间距 */
+.vben-menu-item,
+.vben-sub-menu-content {
+  margin: 2px 8px;
+  padding: 8px 12px;
+}
+
+/* 统一菜单高度 */
+.vben-menu-item,
+.vben-sub-menu-content {
+  height: 38px;
+  line-height: 22px;
+}
+
+/* 确保菜单项在激活时有明显的视觉反馈 */
+.vben-menu-item.is-active,
+.vben-sub-menu-content.is-active {
+  position: relative;
+}
+
+.vben-menu-item.is-active::before,
+.vben-sub-menu-content.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--menu-item-active-color);
+  border-radius: 0 2px 2px 0;
+}
+
+/* 统一菜单背景色 */
+.vben-menu {
+  background: transparent;
+}
+
+/* 确保菜单项在折叠状态下也有正确的样式 */
+.vben-menu.is-collapse .vben-menu-item.is-active {
+  background: var(--menu-item-active-background-color) !important;
+  border-radius: 8px;
+}
+
+/* 统一菜单项的过渡动画 */
+.vben-menu-item,
+.vben-sub-menu-content,
+.vben-normal-menu__item {
+  transition: all 0.15s ease;
+}
+
+/* 确保菜单项在禁用状态下有正确的样式 */
+.vben-menu-item.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 统一菜单项的焦点样式 */
+.vben-menu-item:focus,
+.vben-sub-menu-content:focus,
+.vben-normal-menu__item:focus {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+/* 确保菜单项在移动端也有正确的样式 */
+@media (max-width: 768px) {
+  .vben-menu-item,
+  .vben-sub-menu-content {
+    margin: 1px 4px;
+    padding: 6px 8px;
+  }
+  
+  .vben-menu-item.is-active::before,
+  .vben-sub-menu-content.is-active::before {
+    width: 2px;
+  }
+}
+
+/* ========================================
+   统一标签页样式
+   ======================================== */
+
+/* 统一标签页基础样式 */
+.vben-tabs-view {
+  --tab-active-color: hsl(var(--primary));
+  --tab-active-background-color: hsl(var(--primary) / 15%);
+  --tab-hover-color: hsl(var(--primary));
+  --tab-hover-background-color: hsl(var(--accent));
+  --tab-color: hsl(var(--foreground));
+  --tab-background-color: transparent;
+}
+
+/* 深色主题下的标签页样式 */
+.vben-tabs-view.is-dark {
+  --tab-active-color: hsl(var(--accent-foreground));
+  --tab-active-background-color: hsl(var(--accent));
+  --tab-hover-color: hsl(var(--accent-foreground));
+  --tab-hover-background-color: hsl(var(--accent));
+  --tab-color: hsl(var(--foreground) / 80%);
+  --tab-background-color: transparent;
+}
+
+/* 浅色主题下的标签页样式 */
+.vben-tabs-view.is-light {
+  --tab-active-color: hsl(var(--primary));
+  --tab-active-background-color: hsl(var(--primary) / 15%);
+  --tab-hover-color: hsl(var(--primary));
+  --tab-hover-background-color: hsl(var(--accent));
+  --tab-color: hsl(var(--foreground));
+  --tab-background-color: transparent;
+}
+
+/* 统一标签页激活状态 */
+.vben-tabs-view__tab.is-active {
+  color: var(--tab-active-color) !important;
+  background: var(--tab-active-background-color) !important;
+  font-weight: 500;
+}
+
+/* 统一标签页悬停状态 */
+.vben-tabs-view__tab:not(.is-active):hover {
+  color: var(--tab-hover-color) !important;
+  background: var(--tab-hover-background-color) !important;
+}
+
+/* 统一标签页关闭按钮样式 */
+.vben-tabs-view__close {
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.vben-tabs-view__close:hover {
+  opacity: 1;
+}
+
+/* 确保标签页在激活时有明显的视觉反馈 */
+.vben-tabs-view__tab.is-active {
+  position: relative;
+}
+
+.vben-tabs-view__tab.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--tab-active-color);
+  border-radius: 0 2px 2px 0;
+}
+
+/* 统一标签页的过渡动画 */
+.vben-tabs-view__tab {
+  transition: all 0.15s ease;
+}
+
+/* 确保标签页在移动端也有正确的样式 */
+@media (max-width: 768px) {
+  .vben-tabs-view__tab {
+    margin: 1px 2px;
+    padding: 4px 8px;
+  }
+  
+  .vben-tabs-view__tab.is-active::before {
+    width: 2px;
+  }
+}
+
+/* ========================================
+   全局样式统一
+   ======================================== */
+
+/* 确保所有角色使用相同的主题色 */
+:root {
+  --primary: 212 100% 45%;
+  --primary-foreground: 0 0% 98%;
+  --accent: 240 5% 96%;
+  --accent-foreground: 240 6% 10%;
+  --background: 0 0% 100%;
+  --foreground: 210 6% 21%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --border: 240 5.9% 90%;
+  --input: 240deg 5.88% 90%;
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --radius: 0.5rem;
+  --sidebar: 0 0% 100%;
+  --sidebar-deep: 0 0% 100%;
+  --menu: var(--sidebar);
+  --header: 0 0% 100%;
+}
+
+/* 深色主题下的全局变量 */
+.dark {
+  --primary: 212 100% 45%;
+  --primary-foreground: 0 0% 98%;
+  --accent: 216 5% 19%;
+  --accent-foreground: 0 0% 98%;
+  --background: 222.34deg 10.43% 12.27%;
+  --foreground: 0 0% 95%;
+  --card: 222.34deg 10.43% 12.27%;
+  --card-foreground: 210 40% 98%;
+  --border: 240 3.7% 22%;
+  --input: 240deg 3.7% 22%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 0 0% 14.2%;
+  --popover-foreground: 210 40% 98%;
+  --radius: 0.5rem;
+  --sidebar: 222.34deg 10.43% 12.27%;
+  --sidebar-deep: 220deg 13.06% 9%;
+  --menu: var(--sidebar);
+  --header: 222.34deg 10.43% 12.27%;
+}
+
+/* 强制覆盖任何可能的角色特定样式 */
+.vben-menu,
+.vben-menu-item,
+.vben-sub-menu,
+.vben-sub-menu-content,
+.vben-normal-menu,
+.vben-normal-menu__item,
+.vben-tabs-view,
+.vben-tabs-view__tab {
+  /* 确保所有菜单和标签页使用统一的样式变量 */
+  color: var(--menu-item-color, hsl(var(--foreground)));
+  background: var(--menu-item-background-color, transparent);
+}
+
+/* 确保激活状态的一致性 */
+.vben-menu-item.is-active,
+.vben-sub-menu-content.is-active,
+.vben-normal-menu__item.is-active,
+.vben-tabs-view__tab.is-active {
+  color: var(--menu-item-active-color, hsl(var(--primary))) !important;
+  background: var(--menu-item-active-background-color, hsl(var(--primary) / 15%)) !important;
+  font-weight: 500;
+}
+
+/* 确保悬停状态的一致性 */
+.vben-menu-item:not(.is-active):hover,
+.vben-sub-menu-content:not(.is-active):hover,
+.vben-normal-menu__item:not(.is-active):hover,
+.vben-tabs-view__tab:not(.is-active):hover {
+  color: var(--menu-item-hover-color, hsl(var(--primary))) !important;
+  background: var(--menu-item-hover-background-color, hsl(var(--accent))) !important;
+}
+
+/* 深色主题下的强制覆盖 */
+.dark .vben-menu-item.is-active,
+.dark .vben-sub-menu-content.is-active,
+.dark .vben-normal-menu__item.is-active,
+.dark .vben-tabs-view__tab.is-active {
+  color: hsl(var(--accent-foreground)) !important;
+  background: hsl(var(--accent)) !important;
+}
+
+.dark .vben-menu-item:not(.is-active):hover,
+.dark .vben-sub-menu-content:not(.is-active):hover,
+.dark .vben-normal-menu__item:not(.is-active):hover,
+.dark .vben-tabs-view__tab:not(.is-active):hover {
+  color: hsl(var(--accent-foreground)) !important;
+  background: hsl(var(--accent)) !important;
+}
