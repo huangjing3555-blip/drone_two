@@ -55,13 +55,13 @@ function setupAccessGuard(router: Router) {
       return true;
     }
 
-    // 如果访问的是根路径且没有token，直接重定向到登录页面
-    if (to.path === '/' && !accessStore.accessToken) {
-      return {
-        path: LOGIN_PATH,
-        replace: true,
-      };
-    }
+    // // 如果访问的是根路径且没有token，直接重定向到登录页面
+    // if (to.path === '/' && !accessStore.accessToken) {
+    //   return {
+    //     path: LOGIN_PATH,
+    //     replace: true,
+    //   };
+    // }
 
     // 基本路由，这些路由不需要进入权限拦截
     if (coreRouteNames.includes(to.name as string)) {

@@ -37,13 +37,35 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
+        name: 'DroneFleetStatus',
+        path: '/drone-fleet-status',
+        component: () => import('#/views/DroneFleetDashboard/components/DroneFleetStatus.vue'),
+        meta: {
+          icon: 'lucide:package',
+          title: '无人机机队状态',
+          order: 3,
+          authority: ['super'], // 只有super角色可以访问
+        },
+      },
+      {
+        name: 'ImageTransferStatus',
+        path: '/image-transfer-status',
+        component: () => import('#/views/DroneFleetDashboard/components/ImageTransferStatus.vue'),
+        meta: {
+          icon: 'lucide:upload-cloud',
+          title: '图像传输状态',
+          order: 4,
+          authority: ['super'], // 只有super角色可以访问
+        },
+      },
+      {
         name: 'DroneRegistration',
         path: '/drone-registration',
         component: () => import('#/views/dashboard/drone-registration/index.vue'),
         meta: {
           icon: 'mdi:clipboard-text-outline',
           title: '无人机注册管理',
-          order: 3,
+          order: 5,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -54,7 +76,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:activity-square',
           title: '无人机状态监控',
-          order: 4,
+          order: 6,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -65,7 +87,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'mdi:map-marker-radius',
           title: '地理围栏管理',
-          order: 5,
+          order: 7,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -76,7 +98,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'mdi:image',
           title: '送达图片管理台',
-          order: 6,
+          order: 8,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -87,7 +109,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:message-circle',
           title: '管理员聊天',
-          order: 7,
+          order: 9,
           authority: ['super'], // 只有super角色可以访问
         },
       },

@@ -35,7 +35,7 @@ const coreRoutes: RouteRecordRaw[] = [
     },
     name: 'Root',
     path: '/',
-    // redirect: LOGIN_PATH,
+    redirect: LOGIN_PATH,
     children: [],
   },
   {
