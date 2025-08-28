@@ -9,6 +9,7 @@ export interface Drone {
   imgStatus: '成功' | '失败' | '待处理' | '不适用'
   location: { top: string; left: string }
   lastUpdate: string
+  imageUrl?: string // 新增字段：图片URL
 }
 
 // 事件日志数据类型定义

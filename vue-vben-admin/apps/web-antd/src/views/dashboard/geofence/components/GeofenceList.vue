@@ -20,24 +20,6 @@
         <div class="stat-value">{{ card.value }}</div>
       </el-card>
 
-      <!-- 饼图 -->
-      <el-card shadow="hover" class="card chart-card">
-        <template #header>告警类型分布</template>
-        <v-chart :option="warningTypeChart" autoresize />
-      </el-card>
-
-      <!-- 折线图 -->
-      <el-card shadow="hover" class="card chart-card">
-        <template #header>告警趋势</template>
-        <v-chart :option="warningTrendChart" autoresize />
-      </el-card>
-
-      <!-- 地图 -->
-      <el-card shadow="hover" class="card map-card">
-        <template #header>告警位置</template>
-        <div class="map-placeholder">地图模块占位（待接入百度地图）</div>
-      </el-card>
-
       <!-- 表格 -->
       <el-card shadow="hover" class="card table-card">
         <template #header>告警记录</template>
@@ -118,7 +100,7 @@ const warningTrendChart = {
 }
 .grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
 }
 
@@ -151,21 +133,9 @@ const warningTrendChart = {
   color: #606266;
 }
 
-/* 图表模块样式 */
-.chart-card {
-  height: 300px;
-}
 
-/* 地图占位 */
-.map-placeholder {
-  height: 280px;
-  background: #f5f7fa;
-  color: #909399;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-style: italic;
-}
+
+
 
 /* 表格模块 */
 .table-card ::v-deep(.el-table) {

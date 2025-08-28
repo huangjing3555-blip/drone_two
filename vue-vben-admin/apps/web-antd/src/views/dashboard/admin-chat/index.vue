@@ -611,7 +611,7 @@ onUnmounted(() => {
 .contacts-card {
   height: 100%;
   background: #ffffff;
-  border: 2px solid #ff6b6b;
+  border: 2px solid #e7d7d7;
   box-shadow: 0 4px 12px rgba(255, 107, 107, 0.08);
   border-radius: 16px;
   padding: 20px;
@@ -683,7 +683,7 @@ onUnmounted(() => {
 
 .contact-item.active {
   background: #fff0f0;
-  color: #d63031;
+  color: #f18585;
   border-color: #ff6b6b;
   box-shadow: 0 4px 12px rgba(255, 107, 107, 0.2);
 }
@@ -754,7 +754,7 @@ onUnmounted(() => {
 
 .chat-header {
   background: #ffffff;
-  border: 2px solid #74b9ff;
+  border: 2px solid #afc4da;
   box-shadow: 0 4px 12px rgba(116, 185, 255, 0.08);
   border-radius: 16px;
   padding: 20px;
@@ -802,7 +802,7 @@ onUnmounted(() => {
 .chat-messages {
   flex: 1;
   background: #ffffff;
-  border: 2px solid #74b9ff;
+  border: 2px solid #afc4da;
   box-shadow: 0 4px 12px rgba(116, 185, 255, 0.08);
   border-radius: 16px;
   display: flex;
@@ -878,7 +878,7 @@ onUnmounted(() => {
 
 .chat-input {
   background: #ffffff;
-  border: 2px solid #74b9ff;
+  border: 2px solid #afc4da;
   box-shadow: 0 4px 12px rgba(116, 185, 255, 0.08);
   border-radius: 16px;
   padding: 20px;
@@ -898,7 +898,7 @@ onUnmounted(() => {
 .notifications-card {
   height: 100%;
   background: #ffffff;
-  border: 2px solid #00b894;
+  border: 2px solid #96c1b9;
   box-shadow: 0 4px 12px rgba(0, 184, 148, 0.08);
   border-radius: 16px;
   padding: 20px;

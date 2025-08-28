@@ -750,7 +750,7 @@ onMounted(async () => {
     </div>
 
     <!-- 主内容区域 -->
-    <div class="flex h-[calc(100vh-200px)] gap-5">
+    <div class="flex h-[calc(100vh-200px)] gap-2">
       <!-- 左侧地图区域 -->
       <div class="flex-1">
         <Card

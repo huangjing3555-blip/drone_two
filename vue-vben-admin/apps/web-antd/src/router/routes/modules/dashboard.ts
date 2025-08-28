@@ -32,7 +32,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:list-todo',
           title: '任务分配管理',
-          order: 2,
+          order: 7,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -43,7 +43,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:package',
           title: '无人机机队状态',
-          order: 3,
+          order: 6,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -54,7 +54,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:upload-cloud',
           title: '图像传输状态',
-          order: 4,
+          order: 5,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -65,7 +65,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'mdi:clipboard-text-outline',
           title: '无人机注册管理',
-          order: 5,
+          order: 3,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -76,7 +76,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'lucide:activity-square',
           title: '无人机状态监控',
-          order: 6,
+          order: 4,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -87,7 +87,7 @@ const routes: RouteRecordRaw[] = [
         meta: {
           icon: 'mdi:map-marker-radius',
           title: '地理围栏管理',
-          order: 7,
+          order: 2,
           authority: ['super'], // 只有super角色可以访问
         },
       },
