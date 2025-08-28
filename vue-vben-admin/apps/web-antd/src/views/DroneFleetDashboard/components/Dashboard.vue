@@ -129,7 +129,7 @@
               </CardHeader>
               <CardContent class="flex-1 overflow-hidden p-3">
                 <div class="h-full w-full">
-                  <BarChart :data="alertTrendsData" :height="200" :debug="true" />
+                  <PieChart :data="alertTrendsData" :height="200" :debug="true" />
                 </div>
               </CardContent>
             </Card>
@@ -336,7 +336,7 @@ import AlertDialog from './ui/AlertDialog.vue';
 
 // 导入自定义组件
 import AISummary from './AISummary.vue';
-import BarChart from './BarChart.vue';
+import PieChart from './PieChart.vue';
 import BatteryIcon from './BatteryIcon.vue';
 import StatusBadge from './StatusBadge.vue';
 import ImageStatusBadge from './ImageStatusBadge.vue';

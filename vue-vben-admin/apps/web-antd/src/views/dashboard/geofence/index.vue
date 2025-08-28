@@ -65,14 +65,14 @@ const geofenceForm = reactive({
 // 地理围栏列表 - 现在从API获取
 const geofenceList = ref<ExtendedGeofenceData[]>([]);
 
-// Mock数据 - 无人机列表（沈阳地区的无人机数据作为备选方案）
+// Mock数据 - 无人机列表（广州地区的无人机数据作为备选方案）
 const droneList = ref<DroneData[]>([
-  { id: '27ab5670-4643-4b87-8dd3-69de10785b65', serialNumber: 'SY-DJI-001', name: '大疆 Mavic Air 2 (沈阳故宫)' },
-  { id: '4e46038f-e3aa-4d49-ac46-e516d3948adf', serialNumber: 'SY-DJI-002', name: '大疆 Mini 3 Pro (沈阳工业大学)' },
-  { id: '995643aa-6926-4296-98c1-d3295c249be0', serialNumber: 'SY-AUTEL-001', name: 'Autel EVO II Pro (沈阳北站)' },
-  { id: '14ca5bc3-69ac-4571-a52b-eff4ba072970', serialNumber: 'SY-YUNEEC-001', name: 'Yuneec Typhoon H Plus (沈阳农业大学)' },
-  { id: '262f9dab-200f-406b-9031-f96fce463eb3', serialNumber: 'SY-DJI-003', name: '大疆 Phantom 4 RTK (沈阳奥体中心)' },
-  { id: '6fde6608-832b-4f46-9475-c588c6dd220e', serialNumber: 'SY-DJI-004', name: '大疆 Matrice 300 RTK (沈阳桃仙机场)' },
+  { id: '27ab5670-4643-4b87-8dd3-69de10785b65', serialNumber: 'DF-001', name: '大疆 Mavic Air 2 (广州天河区)' },
+  { id: '4e46038f-e3aa-4d49-ac46-e516d3948adf', serialNumber: 'DF-002', name: '大疆 Mini 3 Pro (广州番禺区)' },
+  { id: '995643aa-6926-4296-98c1-d3295c249be0', serialNumber: 'DF-003', name: 'Autel EVO II Pro (广州白云区)' },
+  { id: '14ca5bc3-69ac-4571-a52b-eff4ba072970', serialNumber: 'DF-004', name: 'Yuneec Typhoon H Plus (广州花都区)' },
+  { id: '262f9dab-200f-406b-9031-f96fce463eb3', serialNumber: 'DF-005', name: '大疆 Phantom 4 RTK (广州黄埔区)' },
+  { id: '6fde6608-832b-4f46-9475-c588c6dd220e', serialNumber: 'DF-006', name: '大疆 Matrice 300 RTK (广州南沙区)' },
 ]);
 
 // 加载无人机列表

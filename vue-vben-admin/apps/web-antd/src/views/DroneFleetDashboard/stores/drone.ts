@@ -6,35 +6,35 @@ import type { Drone, EventLog, AlertTrend, AssignedTask } from '../types/index'
 export const useDroneStore = defineStore('drone', () => {
   // 状态数据
   const drones = ref<Drone[]>([
-    { id: "DF-7X1", battery: 85, status: "在线", pilot: "Alex Ray", responsive: true, mission: "TASK-001", imgStatus: "成功", location: { top: '30%', left: '40%' }, lastUpdate: "3分钟前" },
-    { id: "DF-6Y2", battery: 18, status: "警告", pilot: "Sonia Rao", responsive: true, mission: "TASK-002", imgStatus: "待处理", location: { top: '55%', left: '25%' }, lastUpdate: "1分钟前" },
-    { id: "DF-9Z3", battery: 62, status: "运输中", pilot: "Chen Wei", responsive: true, mission: "TASK-003", imgStatus: "成功", location: { top: '40%', left: '60%' }, lastUpdate: "10分钟前" },
-    { id: "DF-2A4", battery: 95, status: "在线", pilot: "Maria Garcia", responsive: true, mission: "TASK-004", imgStatus: "失败", location: { top: '65%', left: '70%' }, lastUpdate: "5分钟前" },
-    { id: "DF-4B5", battery: 0, status: "离线", pilot: "John Smith", responsive: false, mission: "待命", imgStatus: "不适用", location: { top: '20%', left: '20%' }, lastUpdate: "30分钟前" },
-    { id: "DF-3C6", battery: 72, status: "在线", pilot: "Li Ming", responsive: true, mission: "TASK-005", imgStatus: "待处理", location: { top: '45%', left: '35%' }, lastUpdate: "8分钟前" },
-    { id: "DF-8D7", battery: 45, status: "运输中", pilot: "Sarah Johnson", responsive: true, mission: "TASK-006", imgStatus: "失败", location: { top: '70%', left: '45%' }, lastUpdate: "2分钟前" },
-    { id: "DF-1E8", battery: 88, status: "在线", pilot: "Wang Lei", responsive: true, mission: "TASK-007", imgStatus: "成功", location: { top: '25%', left: '55%' }, lastUpdate: "6分钟前" },
-    { id: "DF-5F9", battery: 33, status: "在线", pilot: "Zhang Wei", responsive: true, mission: "TASK-008", imgStatus: "待处理", location: { top: '35%', left: '30%' }, lastUpdate: "4分钟前" },
-    { id: "DF-0G1", battery: 91, status: "运输中", pilot: "Emma Wilson", responsive: true, mission: "TASK-009", imgStatus: "成功", location: { top: '60%', left: '50%' }, lastUpdate: "7分钟前" },
-    { id: "DF-7H2", battery: 67, status: "在线", pilot: "Liu Feng", responsive: true, mission: "TASK-010", imgStatus: "失败", location: { top: '50%', left: '65%' }, lastUpdate: "9分钟前" },
-    { id: "DF-2I3", battery: 54, status: "警告", pilot: "David Brown", responsive: true, mission: "TASK-011", imgStatus: "待处理", location: { top: '75%', left: '40%' }, lastUpdate: "12分钟前" },
-    { id: "DF-9J4", battery: 78, status: "在线", pilot: "Chen Xia", responsive: true, mission: "TASK-012", imgStatus: "成功", location: { top: '40%', left: '75%' }, lastUpdate: "15分钟前" },
-    { id: "DF-4K5", battery: 29, status: "运输中", pilot: "Michael Lee", responsive: true, mission: "TASK-013", imgStatus: "失败", location: { top: '65%', left: '35%' }, lastUpdate: "3分钟前" },
-    { id: "DF-1L6", battery: 82, status: "在线", pilot: "Wang Fang", responsive: true, mission: "TASK-014", imgStatus: "待处理", location: { top: '30%', left: '60%' }, lastUpdate: "11分钟前" },
-    { id: "DF-6M7", battery: 41, status: "警告", pilot: "James Chen", responsive: true, mission: "TASK-015", imgStatus: "成功", location: { top: '55%', left: '55%' }, lastUpdate: "14分钟前" },
+    { id: "DF-001", battery: 85, status: "在线", pilot: "张三", responsive: true, mission: "TASK-001", imgStatus: "成功", location: { top: '30%', left: '40%' }, lastUpdate: "3分钟前" },
+    { id: "DF-002", battery: 18, status: "警告", pilot: "李四", responsive: true, mission: "TASK-002", imgStatus: "待处理", location: { top: '55%', left: '25%' }, lastUpdate: "1分钟前" },
+    { id: "DF-003", battery: 62, status: "运输中", pilot: "王五", responsive: true, mission: "TASK-003", imgStatus: "成功", location: { top: '40%', left: '60%' }, lastUpdate: "10分钟前" },
+    { id: "DF-004", battery: 95, status: "在线", pilot: "赵六", responsive: true, mission: "TASK-004", imgStatus: "失败", location: { top: '65%', left: '70%' }, lastUpdate: "5分钟前" },
+    { id: "DF-005", battery: 0, status: "离线", pilot: "钱七", responsive: false, mission: "待命", imgStatus: "不适用", location: { top: '20%', left: '20%' }, lastUpdate: "30分钟前" },
+    { id: "DF-006", battery: 72, status: "在线", pilot: "孙八", responsive: true, mission: "TASK-005", imgStatus: "待处理", location: { top: '45%', left: '35%' }, lastUpdate: "8分钟前" },
+    { id: "DF-007", battery: 45, status: "运输中", pilot: "周九", responsive: true, mission: "TASK-006", imgStatus: "失败", location: { top: '70%', left: '45%' }, lastUpdate: "2分钟前" },
+    { id: "DF-008", battery: 88, status: "在线", pilot: "吴十", responsive: true, mission: "TASK-007", imgStatus: "成功", location: { top: '25%', left: '55%' }, lastUpdate: "6分钟前" },
+    { id: "DF-009", battery: 33, status: "在线", pilot: "张伟", responsive: true, mission: "TASK-008", imgStatus: "待处理", location: { top: '35%', left: '30%' }, lastUpdate: "4分钟前" },
+    { id: "DF-010", battery: 91, status: "运输中", pilot: "刘凤", responsive: true, mission: "TASK-009", imgStatus: "成功", location: { top: '60%', left: '50%' }, lastUpdate: "7分钟前" },
+    { id: "DF-011", battery: 67, status: "在线", pilot: "陈夏", responsive: true, mission: "TASK-010", imgStatus: "失败", location: { top: '50%', left: '65%' }, lastUpdate: "9分钟前" },
+    { id: "DF-012", battery: 54, status: "警告", pilot: "王菲", responsive: true, mission: "TASK-011", imgStatus: "待处理", location: { top: '75%', left: '40%' }, lastUpdate: "12分钟前" },
+    { id: "DF-013", battery: 78, status: "在线", pilot: "柳双", responsive: true, mission: "TASK-012", imgStatus: "成功", location: { top: '40%', left: '75%' }, lastUpdate: "15分钟前" },
+    { id: "DF-014", battery: 29, status: "运输中", pilot: "孙俪", responsive: true, mission: "TASK-013", imgStatus: "失败", location: { top: '65%', left: '35%' }, lastUpdate: "3分钟前" },
+    { id: "DF-015", battery: 82, status: "在线", pilot: "白雪", responsive: true, mission: "TASK-014", imgStatus: "待处理", location: { top: '30%', left: '60%' }, lastUpdate: "11分钟前" },
+    { id: "DF-016", battery: 41, status: "警告", pilot: "唐捐", responsive: true, mission: "TASK-015", imgStatus: "成功", location: { top: '55%', left: '55%' }, lastUpdate: "14分钟前" },
   ])
 
   const assignedTasks = ref<AssignedTask[]>([
-    { id: "TASK-001", droneId: "DF-7X1", mission: "配送至朝阳区CBD", status: '进行中' },
-    { id: "TASK-003", droneId: "DF-9Z3", mission: "配送至西城区金融街", status: '进行中' },
-    { id: "TASK-004", droneId: "DF-2A4", mission: "配送至东城区王府井", status: '待处理' },
+    { id: "TASK-001", droneId: "DF-001", mission: "配送至天河CBD", status: '进行中' },
+    { id: "TASK-003", droneId: "DF-002", mission: "配送至黄埔区新港东路", status: '进行中' },
+    { id: "TASK-004", droneId: "DF-003", mission: "配送至白云区钟落潭镇", status: '待处理' },
   ])
 
   const eventLogData = ref<EventLog[]>([
-    { type: "低电量", droneId: "DF-6Y2", time: "2分钟前", details: "电量剩余18%" },
-    { type: "图像传输失败", droneId: "DF-2A4", time: "5分钟前", details: "传输中断" },
-    { type: "偏离警报", droneId: "DF-9Z3", time: "15分钟前", details: "偏离航线25米" },
-    { type: "飞行员无响应", droneId: "DF-4B5", time: "28分钟前", details: "5分钟无响应" },
+    { type: "低电量", droneId: "DF-002", time: "2分钟前", details: "电量剩余18%" },
+    { type: "图像传输失败", droneId: "DF-004", time: "5分钟前", details: "传输中断" },
+    { type: "偏离警报", droneId: "DF-003", time: "15分钟前", details: "偏离航线25米" },
+    { type: "飞行员无响应", droneId: "DF-005", time: "28分钟前", details: "5分钟无响应" },
   ])
 
   const alertTrendsData = ref<AlertTrend[]>([

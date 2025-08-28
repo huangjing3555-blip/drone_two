@@ -216,32 +216,32 @@ export async function getDroneHistory(droneId: UUID): Promise<HistoryRecord[]> {
     // 如果API调用失败，返回模拟数据作为降级方案
     const mockHistory: HistoryRecord[] = [
       {
-        id: 'delivery-1001',
-        orderNumber: 'DR-2024-001',
-        date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
-        status: 'completed',
-        from: '北京仓库',
-        to: '上海配送中心',
-        duration: '2小时30分钟',
-      },
-      {
-        id: 'delivery-1002',
-        orderNumber: 'DR-2024-002',
-        date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-        status: 'completed',
-        from: '广州仓库',
-        to: '深圳配送中心',
-        duration: '1小时45分钟',
-      },
-      {
-        id: 'delivery-1003',
-        orderNumber: 'DR-2024-003',
-        date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-        status: 'failed',
-        from: '杭州分站',
-        to: '南京配送中心',
-        duration: '0小时0分钟',
-      },
+        id: 'delivery-1001', //任务编号
+      orderNumber: 'DR-001', //订单编号
+      date: new Date().toISOString(), //任务时间
+      status: 'completed', //任务状态
+      from: '广州仓库',
+      to: '天河区配送点',
+      duration: '2小时15分钟',
+    },
+    {
+      id: 'delivery-1002',
+      orderNumber: 'DR-002',
+      date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(), // 1天前
+      status: 'completed',
+      from: '广州仓库',
+      to: '花都区配送点',
+      duration: '1小时45分钟',
+    },
+    {
+      id: 'delivery-1003',
+      orderNumber: 'DR-003',
+      date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+      status: 'failed',
+      from: '广州仓库',
+      to: '白云区配送点',
+      duration: '3小时20分钟',
+    },
     ];
     return mockHistory;
   }

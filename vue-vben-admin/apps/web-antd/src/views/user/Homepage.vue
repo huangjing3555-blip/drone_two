@@ -36,7 +36,7 @@ const props = defineProps({
   droneId: {
     type: String,
     required: false,
-    default: 'DRONE-001',
+    default: 'DF-001',
   },
 });
 
@@ -48,7 +48,7 @@ const error = ref<Error | null>(null);
 
 // 无人机状态数据
 const droneStatus = ref<DroneStatusData | null>({
-  droneId: 'DRONE-001', //(模拟数据)
+  droneId: 'DF-001', //(模拟数据)
   serialNumber: 'SN-001',
   model: 'DJI-Mavic-3',
   status: 'FLYING', //(模拟数据)
@@ -90,9 +90,9 @@ const orderData = ref<{
   droneCoords?: [number, number];
   pilotName?: string;
 } | null>({
-  orderId: 'ORDER-2024-001',
-  from: '北京仓库',
-  to: '朝阳区配送点',
+  orderId: 'DR-001',
+  from: '广州仓库',
+  to: '天河区配送点',
   fromCoords: [116.404, 39.915],
   toCoords: [116.45, 39.92],
   path: [
@@ -166,8 +166,8 @@ const fetchData = async () => {
       // 模拟订单数据
       orderData.value = {
         orderId: props.droneId,
-        from: '北京市朝阳区',
-        to: '北京市海淀区',
+        from: '广州市白云区',
+        to: '广州市天河区',
         fromCoords: [116.404, 39.915],
         toCoords: [116.307, 39.984],
         path: [
@@ -256,38 +256,38 @@ const generateMockHistory = (): HistoryRecord[] => {
   const mockRecords: HistoryRecord[] = [
     {
       id: 'delivery-1001', //任务编号
-      orderNumber: 'DR-2024-001', //订单编号
+      orderNumber: 'DR-001', //订单编号
       date: new Date().toISOString(), //任务时间
       status: 'completed', //任务状态
-      from: '北京仓库',
-      to: '朝阳区配送点',
+      from: '广州仓库',
+      to: '天河区配送点',
       duration: '2小时15分钟',
     },
     {
       id: 'delivery-1002',
-      orderNumber: 'DR-2024-002',
+      orderNumber: 'DR-002',
       date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(), // 1天前
       status: 'completed',
-      from: '上海仓库',
-      to: '浦东新区配送点',
+      from: '广州仓库',
+      to: '花都区配送点',
       duration: '1小时45分钟',
     },
     {
       id: 'delivery-1003',
-      orderNumber: 'DR-2024-003',
+      orderNumber: 'DR-003',
       date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
       status: 'failed',
       from: '广州仓库',
-      to: '天河区配送点',
+      to: '白云区配送点',
       duration: '3小时20分钟',
     },
     {
       id: 'delivery-1004',
-      orderNumber: 'DR-2024-004',
+      orderNumber: 'DR--004',
       date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
       status: 'completed',
-      from: '深圳仓库',
-      to: '南山区配送点',
+      from: '广州仓库',
+      to: '番禺区配送点',
       duration: '2小时30分钟',
     },
   ];
@@ -510,7 +510,7 @@ const handleRatingSubmit = async () => {
               >
                 <span class="text-sm text-gray-600">当前订单：</span>
                 <span class="text-sm font-medium text-blue-600">{{
-                  orderData?.orderId || 'DR-2024-001'
+                  orderData?.orderId || 'DR-001'
                 }}</span>
               </div>
 

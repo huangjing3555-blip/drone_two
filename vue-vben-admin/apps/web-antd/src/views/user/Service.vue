@@ -61,7 +61,7 @@ const Agents: AgentDto[] = [
 // 飞手数据（订单固定的飞手）
 const Pilots: PilotDto[] = [
   {
-    pilotId: 'pilot-001',
+    pilotId: 'DF-001',
     pilotName: '张飞手',
     avatarUrl: 'https://api.dicebear.com/7.x/avataaars/svg?seed=pilot-001',
     specialty: '无人机配送',

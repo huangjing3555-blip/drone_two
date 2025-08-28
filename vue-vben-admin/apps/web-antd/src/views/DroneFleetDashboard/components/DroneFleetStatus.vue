@@ -8,22 +8,25 @@
         <p class="text-muted-foreground">监控和管理无人机机队状态</p>
       </div>
 
-            <!-- 无人机地图卡片 -->
-            <Card class="flex h-full min-h-[600px] flex-col mt-4">
-        <CardHeader class="pb-3">
-          <CardTitle class="text-base">广东省无人机航线地图</CardTitle>
-          <CardDescription class="text-sm"
-            >实时显示广东省内无人机航线动态。</CardDescription
-          >
-        </CardHeader>
-        <CardContent class="flex-1 overflow-hidden p-3">
-          <div class="h-full min-h-[500px]">
-            <DroneMap />
-          </div>
-        </CardContent>
-      </Card>
-      <!-- 无人机机队状态卡片 -->
-      <Card class="flex h-full min-h-[600px] flex-col">
+            <!-- 主要内容网格 - 左右布局 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+        <!-- 左侧：无人机地图卡片 -->
+        <Card class="flex h-full min-h-[600px] flex-col">
+          <CardHeader class="pb-3">
+            <CardTitle class="text-base">广东省无人机航线地图</CardTitle>
+            <CardDescription class="text-sm"
+              >实时显示广东省内无人机航线动态。</CardDescription
+            >
+          </CardHeader>
+          <CardContent class="flex-1 overflow-hidden p-3">
+            <div class="h-full min-h-[500px]">
+              <DroneMap />
+            </div>
+          </CardContent>
+        </Card>
+
+        <!-- 右侧：无人机机队状态卡片 -->
+        <Card class="flex h-full min-h-[600px] flex-col">
         <CardHeader class="pb-3">
           <div class="flex items-start justify-between">
             <div>
@@ -100,7 +103,7 @@
           </div>
         </CardContent>
       </Card>
-
+      </div> <!-- 结束网格容器 -->
 
     </main>
   </div>
