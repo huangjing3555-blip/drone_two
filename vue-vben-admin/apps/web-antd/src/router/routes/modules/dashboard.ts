@@ -26,35 +26,13 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        name: 'TaskManagement',
-        path: '/task-management',
-        component: () => import('#/views/DroneFleetDashboard/components/TaskManagement.vue'),
+        name: 'Geofence',
+        path: '/geofence',
+        component: () => import('#/views/dashboard/geofence/index.vue'),
         meta: {
-          icon: 'lucide:list-todo',
-          title: '任务分配管理',
-          order: 7,
-          authority: ['super'], // 只有super角色可以访问
-        },
-      },
-      {
-        name: 'DroneFleetStatus',
-        path: '/drone-fleet-status',
-        component: () => import('#/views/DroneFleetDashboard/components/DroneFleetStatus.vue'),
-        meta: {
-          icon: 'lucide:package',
-          title: '无人机机队状态',
-          order: 6,
-          authority: ['super'], // 只有super角色可以访问
-        },
-      },
-      {
-        name: 'ImageTransferStatus',
-        path: '/image-transfer-status',
-        component: () => import('#/views/DroneFleetDashboard/components/ImageTransferStatus.vue'),
-        meta: {
-          icon: 'lucide:upload-cloud',
-          title: '图像传输状态',
-          order: 5,
+          icon: 'mdi:map-marker-radius',
+          title: '地理围栏管理',
+          order: 2,
           authority: ['super'], // 只有super角色可以访问
         },
       },
@@ -81,13 +59,35 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
-        name: 'Geofence',
-        path: '/geofence',
-        component: () => import('#/views/dashboard/geofence/index.vue'),
+        name: 'ImageTransferStatus',
+        path: '/image-transfer-status',
+        component: () => import('#/views/DroneFleetDashboard/components/ImageTransferStatus.vue'),
         meta: {
-          icon: 'mdi:map-marker-radius',
-          title: '地理围栏管理',
-          order: 2,
+          icon: 'lucide:upload-cloud',
+          title: '图像传输状态',
+          order: 5,
+          authority: ['super'], // 只有super角色可以访问
+        },
+      },
+      {
+        name: 'DroneFleetStatus',
+        path: '/drone-fleet-status',
+        component: () => import('#/views/DroneFleetDashboard/components/DroneFleetStatus.vue'),
+        meta: {
+          icon: 'lucide:package',
+          title: '无人机机队状态',
+          order: 6,
+          authority: ['super'], // 只有super角色可以访问
+        },
+      },
+      {
+        name: 'TaskManagement',
+        path: '/task-management',
+        component: () => import('#/views/DroneFleetDashboard/components/TaskManagement.vue'),
+        meta: {
+          icon: 'lucide:list-todo',
+          title: '任务分配管理',
+          order: 7,
           authority: ['super'], // 只有super角色可以访问
         },
       },

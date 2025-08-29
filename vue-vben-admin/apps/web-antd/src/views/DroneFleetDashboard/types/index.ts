@@ -33,6 +33,7 @@ export interface AssignedTask {
   mission: string
   status: '进行中' | '待处理' | '已完成'
   createdAt?: string
+  pilotId?: string
 }
 
 // AI摘要结果类型定义

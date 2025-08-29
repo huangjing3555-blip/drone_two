@@ -176,17 +176,9 @@ public class DataInitializer implements CommandLineRunner {
                 "/pilot/FlightRecords", null, null, 1, 3);
         createMenuMeta(pilotRecordsMenu, "飞行记录", "lucide:history", false, 3);
         
-        Menu pilotPlanMenu = createMenu(pilotMenu.getId(), "menu", "PilotFlightPlan", "/pilot/flight-plan", 
-                "/pilot/FlightPlan", null, null, 1, 4);
-        createMenuMeta(pilotPlanMenu, "飞行计划", "lucide:map", false, 4);
-        
         Menu pilotCommMenu = createMenu(pilotMenu.getId(), "menu", "PilotCommunication", "/pilot/communication", 
-                "/pilot/Communication", null, null, 1, 5);
-        createMenuMeta(pilotCommMenu, "实时通信", "lucide:message-circle", false, 5);
-        
-        Menu pilotProfileMenu = createMenu(pilotMenu.getId(), "menu", "PilotProfile", "/pilot/profile", 
-                "/pilot/Profile", null, null, 1, 6);
-        createMenuMeta(pilotProfileMenu, "个人中心", "lucide:user", false, 6);
+                "/pilot/Communication", null, null, 1, 4);
+        createMenuMeta(pilotCommMenu, "实时通信", "lucide:message-circle", false, 4);
         
         // 用户菜单
         Menu userMenu = createMenu(null, "catalog", "UserDashboard", "/user", null, "/user/homepage", null, 1, -3);
@@ -205,12 +197,12 @@ public class DataInitializer implements CommandLineRunner {
         superRole.getMenus().addAll(Set.of(
             dashboardMenu, analyticsMenu, workspaceMenu, demosMenu, 
             accessDemosMenu, pageControlMenu, buttonControlMenu, menuVisible403Menu, superVisibleMenu,
-            pilotMenu, pilotTaskMenu, pilotDroneMenu, pilotRecordsMenu, pilotPlanMenu, pilotCommMenu, pilotProfileMenu,
+            pilotMenu, pilotTaskMenu, pilotDroneMenu, pilotRecordsMenu, pilotCommMenu,
             userMenu, userHomepageMenu, userServiceMenu
         ));
         
         adminRole.getMenus().addAll(Set.of(pilotMenu, pilotTaskMenu, pilotDroneMenu, pilotRecordsMenu, 
-                pilotPlanMenu, pilotCommMenu, pilotProfileMenu));
+                pilotCommMenu));
         
         userRole.getMenus().addAll(Set.of(userMenu, userHomepageMenu, userServiceMenu));
         

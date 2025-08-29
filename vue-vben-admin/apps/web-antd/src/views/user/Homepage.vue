@@ -477,14 +477,14 @@ const handleRatingSubmit = async () => {
 </script>
 
 <template>
-  <div class="p-5">
-    <div class="mb-5">
+  <div class="page-container p-5">
+    <div class="overview-header mb-5">
       <h2 class="mb-4 text-lg font-bold">无人机状态概览</h2>
       <div class="flex gap-4">
         <!-- 左侧列 -->
         <div class="flex flex-1 flex-col gap-4">
           <!-- 无人机追踪 -->
-          <Card class="flex-1 shadow-sm">
+          <Card class="base-card">
             <div class="flex h-full flex-col">
               <h3 class="text-md mb-3 font-semibold">无人机追踪</h3>
               <div class="flex flex-1 items-center justify-center">
@@ -502,7 +502,7 @@ const handleRatingSubmit = async () => {
           </Card>
 
           <!-- 订单状态 -->
-          <Card class="flex-1 shadow-sm">
+          <Card class="base-card">
             <div class="flex h-full flex-col">
               <h3 class="text-md mb-3 font-semibold">订单状态</h3>
               <div
@@ -547,7 +547,7 @@ const handleRatingSubmit = async () => {
         <!-- 中间列 -->
         <div class="flex flex-[2] flex-col gap-4">
           <!-- 无人机到达状态 -->
-          <Card class="image-container flex-1 shadow-sm">
+          <Card class="image-container base-card">
             <div class="flex h-full flex-col">
               <h3 class="text-md mb-3 font-semibold">无人机到达状态</h3>
               <div class="image-wrapper">
@@ -596,7 +596,6 @@ const handleRatingSubmit = async () => {
                 v-else-if="logisticsData.arrived && !logisticsData.signed"
                 class="flex items-center gap-2"
               >
-                <span class="text-orange-500">等待签收</span>
                 <Button
                   type="primary"
                   size="small"
@@ -617,7 +616,7 @@ const handleRatingSubmit = async () => {
         <!-- 右侧列 -->
         <div class="flex flex-1 flex-col gap-4">
           <!-- 历史订单 -->
-          <Card class="history-card">
+          <Card class="base-card">
             <div class="card-content">
               <h3 class="text-md mb-3 font-semibold">历史订单</h3>
               <div class="history-list-container">
@@ -700,7 +699,7 @@ const handleRatingSubmit = async () => {
           </Modal>
 
           <!-- 订单评价 -->
-          <Card class="rating-card flex-1 shadow-sm">
+          <Card class="rating-card base-card">
             <div class="flex h-full flex-col">
               <h3 class="text-md mb-3 font-semibold">订单评价</h3>
 
@@ -771,6 +770,12 @@ const handleRatingSubmit = async () => {
 </template>
 
 <style scoped>
+/* 页面整体背景 */
+.page-container {
+  background: #fafdff;
+  min-height: 100vh;
+  width: 100%;
+}
 /* 自定义步骤条样式 */
 :deep(.ant-steps-item-title) {
   font-size: 14px !important;
@@ -778,11 +783,85 @@ const handleRatingSubmit = async () => {
 :deep(.ant-steps-item-description) {
   font-size: 12px !important;
 }
-
 .ant-card {
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(135, 206, 250, 0.3),
+    0 0 20px rgba(135, 206, 250, 0.1);
+  border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, #ffffff 0%, #f8fbff 100%),
+    linear-gradient(135deg, #87cefa 0%, #4fc3f7 50%, #29b6f6 100%);
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 卡片悬停效果 */
+.ant-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.12),
+    0 0 0 2px rgba(135, 206, 250, 0.5),
+    0 0 30px rgba(135, 206, 250, 0.2);
+  border-color: rgba(135, 206, 250, 0.6);
+}
+
+/* 卡片激活状态 */
+.ant-card:active {
+  transform: translateY(-2px);
+}
+
+.base-card {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%),
+    linear-gradient(135deg, #87cefa 0%, #4fc3f7 50%, #29b6f6 100%);
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+}
+
+.rating-card {
+  background:
+    linear-gradient(135deg, #ffffff 0%, #f8fbff 100%),
+    linear-gradient(135deg, #87cefa 0%, #4fc3f7 50%, #29b6f6 100%);
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+}
+
+/* 卡片内容区域样式 */
+.ant-card-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* 卡片标题样式增强 */
+.ant-card h3 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 16px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.ant-card h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, #87cefa 0%, #4fc3f7 100%);
+  border-radius: 1px;
 }
 
 /* 统计卡片样式 */
@@ -790,59 +869,70 @@ const handleRatingSubmit = async () => {
   font-size: 16px;
   font-weight: 500;
   margin-bottom: 8px;
+  color: #2c3e50;
 }
 
 .ant-statistic-content {
   font-weight: 600;
+  color: #1e3a8a;
 }
 
-/* 响应式调整 */
-@media (max-width: 768px) {
-  .flex {
-    flex-direction: column;
-  }
-}
-
-.history-card {
-  min-height: 300px;
-  display: flex;
-  flex-direction: column;
-}
-
+/* 历史记录卡片特殊样式 */
 .history-list {
   flex: 1;
   overflow-y: auto;
-  padding-right: 8px; /* 给滚动条留空间 */
+  padding-right: 8px;
 }
 
 .history-item {
-  border: 1px solid #f0f0f0;
-  border-radius: 4px;
-  padding: 12px;
-  margin-bottom: 8px;
-  transition: all 0.2s;
+  border: 1px solid rgba(135, 206, 250, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.history-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #87cefa 0%, #4fc3f7 100%);
 }
 
 .history-item:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transform: translateY(-1px);
+  box-shadow:
+    0 4px 20px rgba(135, 206, 250, 0.15),
+    0 0 0 1px rgba(135, 206, 250, 0.4);
+  transform: translateY(-2px);
+  border-color: rgba(135, 206, 250, 0.6);
 }
 
-/* 确保滚动条可见 */
+/* 滚动条样式 */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #d9d9d9;
+  background: linear-gradient(180deg, #87cefa 0%, #4fc3f7 100%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(135, 206, 250, 0.1);
   border-radius: 3px;
 }
 
 .view-all {
   text-align: center;
-  padding: 8px 0;
-  border-top: 1px solid #f0f0f0;
-  margin-top: 8px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(135, 206, 250, 0.3);
+  margin-top: 12px;
 }
 
 .full-history-list {
@@ -852,7 +942,7 @@ const handleRatingSubmit = async () => {
 }
 
 .full-history-list .history-item {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 /* 图片容器样式 */
@@ -868,8 +958,10 @@ const handleRatingSubmit = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
-  max-height: 80vh; /* 视口高度的30% */
+  padding: 16px;
+  max-height: 80vh;
+  border-radius: 8px;
+  border: 1px solid rgba(135, 206, 250, 0.2);
 }
 
 .status-image {
@@ -879,14 +971,8 @@ const handleRatingSubmit = async () => {
   height: auto;
   object-fit: contain;
   object-position: center;
-}
-
-/* 确保卡片内容区域正确布局 */
-.ant-card-body {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(135, 206, 250, 0.1);
 }
 
 /* 评价表单样式 */
@@ -894,48 +980,134 @@ const handleRatingSubmit = async () => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .rating-item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.rating-item:hover {
+  box-shadow: 0 2px 8px rgba(135, 206, 250, 0.1);
 }
 
 .rating-label {
-  font-weight: 500;
-  color: #333;
-  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 13px;
+  margin-bottom: 2px;
 }
 
 .rating-input-group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .rating-text {
-  color: #666;
-  font-size: 12px;
+  color: rgb(0, 0, 0);
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .submit-rating-btn {
-  margin-top: auto;
+  margin-top: 8px;
   align-self: flex-end;
+  background: linear-gradient(135deg, #87cefa 0%, #4fc3f7 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(135, 206, 250, 0.3);
+  transition: all 0.3s ease;
+  height: 32px;
+  padding: 0 16px;
 }
 
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .flex {
+    flex-direction: column;
+  }
+
+  .ant-card {
+    margin-bottom: 16px;
+  }
+}
+
+/* 深度选择器样式增强 */
 :deep(.ant-rate) {
-  font-size: 18px;
+  font-size: 16px;
+}
+
+:deep(.ant-rate-star) {
+  color: #87cefa;
+}
+
+:deep(.ant-rate-star-full .ant-rate-star-second) {
+  color: #4fc3f7;
 }
 
 :deep(.ant-input) {
   border-radius: 6px;
+  border: 1px solid rgba(135, 206, 250, 0.3);
+  transition: all 0.3s ease;
+}
+
+:deep(.ant-input-textarea) {
+  min-height: 60px !important;
+}
+
+:deep(.ant-input:focus),
+:deep(.ant-input-focused) {
+  border-color: #4fc3f7;
+  box-shadow: 0 0 0 2px rgba(135, 206, 250, 0.2);
 }
 
 :deep(.ant-btn) {
   border-radius: 6px;
   height: 36px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+:deep(.ant-btn-primary) {
+  background: linear-gradient(135deg, #87cefa 0%, #4fc3f7 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(135, 206, 250, 0.3);
+}
+
+:deep(.ant-btn-primary:hover) {
+  background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(135, 206, 250, 0.4);
+}
+
+/* 标签样式增强 */
+:deep(.ant-tag) {
+  border-radius: 6px;
   font-weight: 500;
+  border: 1px solid rgba(135, 206, 250, 0.3);
+}
+
+/* 模态框样式增强 */
+:deep(.ant-modal-content) {
+  border-radius: 12px;
+  border: 2px solid rgba(135, 206, 250, 0.3);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(135, 206, 250, 0.2);
+}
+
+:deep(.ant-modal-header) {
+  border-bottom: 1px solid rgba(135, 206, 250, 0.2);
+  background: linear-gradient(135deg, #f8fbff 0%, #e3f2fd 100%);
+}
+
+:deep(.ant-modal-title) {
+  color: #2c3e50;
+  font-weight: 600;
 }
 </style>

@@ -279,108 +279,123 @@ const extendedTasks = ref<AssignedTask[]>([
   // 新增的模拟任务
   {
     id: 'TASK-001',
-    droneId: 'DF-9Z3',
+    droneId: 'DF-001',
     mission: '城市配送 - 医疗物资紧急运输',
     status: '进行中',
-    createdAt: '2024-01-15 09:30'
+    createdAt: '2024-01-15 09:30',
+    pilot: '张三'
   },
   {
     id: 'TASK-002',
-    droneId: 'DF-8X2',
+    droneId: 'DF-002',
     mission: '农业监测 - 农田病虫害检测',
     status: '已完成',
-    createdAt: '2024-01-14 14:20'
+    createdAt: '2024-01-14 14:20',
+    pilot: '李四'
   },
   {
     id: 'TASK-003',
-    droneId: 'DF-7Y1',
+    droneId: 'DF-003',
     mission: '安全巡逻 - 工业园区监控',
     status: '待处理',
-    createdAt: '2024-01-15 10:15'
+    createdAt: '2024-01-15 10:15',
+    pilot: '王五'
   },
   {
     id: 'TASK-004',
-    droneId: 'DF-6W9',
+    droneId: 'DF-004',
     mission: '快递配送 - 偏远地区包裹投递',
     status: '进行中',
-    createdAt: '2024-01-15 08:45'
+    createdAt: '2024-01-15 08:45',
+    pilot: '赵六'
   },
   {
     id: 'TASK-005',
-    droneId: 'DF-5V8',
+    droneId: 'DF-005',
     mission: '环境监测 - 空气质量检测',
     status: '已完成',
-    createdAt: '2024-01-13 16:30'
+    createdAt: '2024-01-13 16:30',
+    pilot: '钱七'
   },
   {
     id: 'TASK-006',
-    droneId: 'DF-4U7',
+    droneId: 'DF-006',
     mission: '救援任务 - 山区搜救',
     status: '进行中',
-    createdAt: '2024-01-15 11:00'
+    createdAt: '2024-01-15 11:00',
+    pilot: '孙八'
   },
   {
     id: 'TASK-007',
-    droneId: 'DF-3T6',
+    droneId: 'DF-007',
     mission: '建筑检查 - 桥梁结构检测',
     status: '待处理',
-    createdAt: '2024-01-15 12:30'
+    createdAt: '2024-01-15 12:30',
+    pilot: '周九'
   },
   {
     id: 'TASK-008',
-    droneId: 'DF-2S5',
+    droneId: 'DF-008',
     mission: '电力巡检 - 输电线路检查',
     status: '已完成',
-    createdAt: '2024-01-12 13:45'
+    createdAt: '2024-01-12 13:45',
+    pilot: '吴十'
   },
   {
     id: 'TASK-009',
-    droneId: 'DF-1R4',
+    droneId: 'DF-009',
     mission: '物流配送 - 电商包裹配送',
     status: '进行中',
-    createdAt: '2024-01-15 09:15'
+    createdAt: '2024-01-15 09:15',
+    pilot: '张伟'
   },
   {
     id: 'TASK-010',
-    droneId: 'DF-0Q3',
+    droneId: 'DF-010',
     mission: '测绘任务 - 地形测绘',
     status: '待处理',
-    createdAt: '2024-01-15 14:20'
+    createdAt: '2024-01-15 14:20',
+    pilot: '刘凤'
   },
   {
     id: 'TASK-011',
-    droneId: 'DF-9Z3',
+    droneId: 'DF-011',
     mission: '紧急救援 - 医疗设备运输',
     status: '进行中',
-    createdAt: '2024-01-15 15:30'
+    createdAt: '2024-01-15 15:30',
+    pilot: '陈夏'
   },
   {
     id: 'TASK-012',
-    droneId: 'DF-8X2',
+    droneId: 'DF-012',
     mission: '农业喷洒 - 农药喷洒作业',
     status: '已完成',
-    createdAt: '2024-01-11 10:00'
+    createdAt: '2024-01-11 10:00',
+    pilot: '王菲'
   },
   {
     id: 'TASK-013',
-    droneId: 'DF-7Y1',
+    droneId: 'DF-013',
     mission: '安防监控 - 大型活动安保',
     status: '待处理',
-    createdAt: '2024-01-15 16:45'
+    createdAt: '2024-01-15 16:45',
+    pilot: '柳双'
   },
   {
     id: 'TASK-014',
-    droneId: 'DF-6W9',
+    droneId: 'DF-014',
     mission: '快递配送 - 城市最后一公里',
     status: '进行中',
-    createdAt: '2024-01-15 13:20'
+    createdAt: '2024-01-15 13:20',
+    pilot: '孙俪'
   },
   {
     id: 'TASK-015',
-    droneId: 'DF-5V8',
+    droneId: 'DF-015',
     mission: '环境监测 - 水质检测',
     status: '已完成',
-    createdAt: '2024-01-10 11:30'
+    createdAt: '2024-01-10 11:30',
+    pilot: '白雪'
   }
 ])
 
@@ -455,6 +470,13 @@ const availableDrones = computed(() => {
 
 // 方法
 const getPilotName = (droneId: string) => {
+  // 首先从任务数据中查找飞手名字
+  const task = extendedTasks.value.find(t => t.droneId === droneId)
+  if (task?.pilot) {
+    return task.pilot
+  }
+  
+  // 如果任务中没有飞手信息，则从无人机数据中查找
   if (!drones.value) return 'N/A'
   const drone = drones.value.find(d => d.id === droneId)
   return drone?.pilot || 'N/A'
