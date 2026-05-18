@@ -9,7 +9,7 @@
 本项目的作者及单位:
 The author and affiliation of this project:
 - 项目名称(Project Name):SISH-UL
-- 项者 (Author) : Jing Huang, Yixiang shen, Wei Tang, Donghong Cai
+- 项目作者 (Author) : Jing Huang, Yixiang shen, Wei Tang, Donghong Cai
 - 作者单位(Affiliation):暨南大学网络空间安全学院(College of Cyber Security,Jinan University)
 
 ## 🌟 核心功能
