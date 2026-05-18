@@ -5,6 +5,11 @@
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)](#)
 
 无人机管理系统，具备实时监控、地理围栏管理、自动化注册流程和基于MQTT的通信协议。
+## 项目声明Project Statement
+本项目的作者及单位:
+The author and affiliation of this project:
+项目名称(Project Name):SISH-UL
+项者 (Author) : Jing Huang, Yixiang shen, Wei Tang, Donghong Cai作者单位(Affiliation):暨南大学网络空间安全学院(College of Cyber Security,Jinan University)
 
 ## 🌟 核心功能
 
