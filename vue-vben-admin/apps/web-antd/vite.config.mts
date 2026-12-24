@@ -42,7 +42,7 @@ export default defineConfig(({ command, mode }: { command: string; mode: string 
     },
     server: {
       port: 5666,
-      host: '0.0.0.0',
+      host: process.env.PRIVACY_LOCAL_DEMO === 'true' ? '127.0.0.1' : '0.0.0.0',
       proxy: {
         '/api': {
           target: apiTarget,
@@ -67,7 +67,8 @@ export default defineConfig(({ command, mode }: { command: string; mode: string 
       },
     },
     build: {
-      target: 'es2015',
+      // Paillier uses native BigInt, which cannot be transpiled to ES2015.
+      target: 'es2020',
       outDir: 'dist',
       sourcemap: mode === 'development',
       chunkSizeWarningLimit: 1000,

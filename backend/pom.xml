@@ -199,4 +199,41 @@
         </plugins>
     </build>
 
+    <profiles>
+        <!-- Focused, infrastructure-free tests for the privacy module. -->
+        <profile>
+            <id>privacy-tests</id>
+            <build>
+                <directory>${project.basedir}/target/privacy-tests</directory>
+                <plugins>
+                    <plugin>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>jacoco-maven-plugin</artifactId>
+                        <version>0.8.12</version>
+                        <executions>
+                            <execution><goals><goal>prepare-agent</goal></goals></execution>
+                            <execution><id>privacy-coverage</id><phase>test</phase><goals><goal>report</goal></goals></execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <configuration>
+                            <proc>none</proc>
+                            <includes><include>com/huang/backend/privacy/**/*.java</include></includes>
+                            <testIncludes><testInclude>com/huang/backend/privacy/**/*.java</testInclude></testIncludes>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <includes><include>**/privacy/*Test.java</include></includes>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

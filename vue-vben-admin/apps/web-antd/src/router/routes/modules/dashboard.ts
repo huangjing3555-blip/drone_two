@@ -15,6 +15,12 @@ const routes: RouteRecordRaw[] = [
     redirect: '/drone-fleet-dashboard',
     children: [
       {
+        name: 'PrivacyRatingStatistics',
+        path: '/privacy-rating-statistics',
+        component: () => import('#/views/dashboard/privacy/PrivacyStatistics.vue'),
+        meta: { icon: 'lucide:shield-check', title: '评价隐私统计', order: 10, authority: ['super'] },
+      },
+      {
         name: 'DroneFleetDashboard',
         path: '/drone-fleet-dashboard',
         component: () => import('#/views/DroneFleetDashboard/DroneDashboardWrapper.vue'),
