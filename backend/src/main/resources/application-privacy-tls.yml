@@ -1,0 +1,13 @@
+# Use a trusted certificate or a certificate trusted by your demonstration device.
+# No private key or password is committed to this repository.
+server:
+  port: ${PRIVACY_TLS_PORT:8443}
+  forward-headers-strategy: none
+  ssl:
+    enabled: true
+    key-store: ${PRIVACY_TLS_KEYSTORE}
+    key-store-password: ${PRIVACY_TLS_PASSWORD}
+    key-store-type: PKCS12
+    enabled-protocols: TLSv1.2,TLSv1.3
+privacy:
+  allow-insecure-localhost: false

@@ -1,0 +1,6 @@
+# For a loopback-only demonstration. Do not enable this profile on a public server.
+server:
+  address: 127.0.0.1
+  forward-headers-strategy: none
+privacy:
+  allow-insecure-localhost: true

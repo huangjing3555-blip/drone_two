@@ -10,16 +10,14 @@ import {
   Button,
   message,
   Modal,
-  Rate,
-  Input,
 } from 'ant-design-vue';
 import BaiduMap from './BaiduMap.vue';
+import PrivacyRatingCard from './PrivacyRatingCard.vue';
 import {
   getDroneStatus,
   getDroneTelemetry,
   getDroneHistory,
   submitSignConfirmation,
-  submitRating,
   getLogisticsStatus,
   convertToLogisticsData,
   calculateRemainingTime,
@@ -27,7 +25,6 @@ import {
   type LogisticsData,
   type HistoryRecord,
   type StatsData,
-  type RatingData,
 } from '#/api/droneStatus';
 
 const { Step } = Steps;
@@ -450,30 +447,6 @@ const getStatusText = (status: string) => {
   }
 };
 
-// 添加评价相关数据
-const ratingForm = ref({
-  speed: 0,
-  quality: 0,
-  comment: '',
-});
-
-const submitting = ref(false);
-
-// 提交评价方法
-const handleRatingSubmit = async () => {
-  try {
-    submitting.value = true;
-    await submitRating(props.droneId, ratingForm.value);
-
-    message.success('评价提交成功');
-    ratingForm.value = { speed: 0, quality: 0, comment: '' }; // 重置表单
-  } catch (error) {
-    message.error('评价提交失败');
-    console.error('提交评价错误:', error);
-  } finally {
-    submitting.value = false;
-  }
-};
 </script>
 
 <template>
@@ -698,71 +671,7 @@ const handleRatingSubmit = async () => {
             </div>
           </Modal>
 
-          <!-- 订单评价 -->
-          <Card class="rating-card base-card">
-            <div class="flex h-full flex-col">
-              <h3 class="text-md mb-3 font-semibold">订单评价</h3>
-
-              <div class="rating-form-container">
-                <div class="rating-item">
-                  <label class="rating-label">配送速度评分:</label>
-                  <div class="rating-input-group">
-                    <Rate
-                      v-model:value="ratingForm.speed"
-                      allow-half
-                      :tooltips="['很差', '较差', '一般', '良好', '很好']"
-                    />
-                    <span class="rating-text">
-                      {{
-                        ratingForm.speed
-                          ? `${ratingForm.speed}星`
-                          : '滑动点击评分'
-                      }}
-                    </span>
-                  </div>
-                </div>
-
-                <div class="rating-item">
-                  <label class="rating-label">服务质量评分:</label>
-                  <div class="rating-input-group">
-                    <Rate
-                      v-model:value="ratingForm.quality"
-                      allow-half
-                      :tooltips="['很差', '较差', '一般', '良好', '很好']"
-                    />
-                    <span class="rating-text">
-                      {{
-                        ratingForm.quality
-                          ? `${ratingForm.quality}星`
-                          : '滑动点击评分'
-                      }}
-                    </span>
-                  </div>
-                </div>
-
-                <div class="rating-item">
-                  <label class="rating-label">评价内容（选填）:</label>
-                  <Input.TextArea
-                    v-model:value="ratingForm.comment"
-                    placeholder="请写下您的使用体验和建议..."
-                    :rows="3"
-                    show-count
-                    :maxlength="200"
-                  />
-                </div>
-
-                <Button
-                  type="primary"
-                  class="submit-rating-btn"
-                  :loading="submitting"
-                  :disabled="ratingForm.speed === 0 || ratingForm.quality === 0"
-                  @click="handleRatingSubmit"
-                >
-                  {{ submitting ? '提交中...' : '提交评价' }}
-                </Button>
-              </div>
-            </div>
-          </Card>
+          <PrivacyRatingCard />
         </div>
       </div>
     </div>
